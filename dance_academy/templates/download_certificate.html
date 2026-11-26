@@ -1,0 +1,709 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Download Certificate | Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #2d0a12;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #2d0a12;
+            padding: 17px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: white;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            font-size: 27px;
+            color: #d4af37;
+        }
+
+        .brand h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+        }
+
+        .brand p {
+            color: #e8cbd2;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 10px 14px;
+            border-radius: 7px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #ff4d6d;
+        }
+
+        /* PAGE */
+
+        .page-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+        }
+
+        .page-heading p {
+            color: #927580;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #e63b5c;
+            border: 1px solid #f0cbd4;
+            padding: 12px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        /* INFO BANNER */
+
+        .info-banner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            border: 1px solid #f2dce3;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            background: #fff0f3;
+            color: #ff4d6d;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .info-banner h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .info-banner p {
+            color: #927580;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* CERTIFICATE */
+
+        .certificate-wrapper {
+            background: white;
+            padding: 15px;
+            border: 1px solid #ead5a3;
+            border-radius: 6px;
+            box-shadow: 0 10px 35px rgba(70, 20, 35, 0.08);
+        }
+
+        .certificate {
+            position: relative;
+            overflow: hidden;
+            min-height: 560px;
+            padding: 40px 35px;
+            border: 5px double #d4af37;
+            text-align: center;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #fff3d6 0,
+                    transparent 35%
+                ),
+                #fffdf7;
+        }
+
+        .certificate::before,
+        .certificate::after {
+            content: "✦";
+            position: absolute;
+            color: #d4af37;
+            font-size: 35px;
+            opacity: 0.7;
+        }
+
+        .certificate::before {
+            top: 15px;
+            left: 18px;
+        }
+
+        .certificate::after {
+            bottom: 15px;
+            right: 18px;
+        }
+
+        .certificate-logo {
+            font-size: 39px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .academy-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 43px;
+            font-weight: 700;
+            color: #2d0a12;
+        }
+
+        .academy-subtitle {
+            color: #9c792d;
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-top: 5px;
+        }
+
+        .gold-line {
+            width: 110px;
+            height: 2px;
+            background: #d4af37;
+            margin: 24px auto;
+        }
+
+        .certificate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 39px;
+            color: #a47c22;
+            margin-bottom: 15px;
+        }
+
+        .presented-text {
+            font-size: 13px;
+            color: #725b62;
+            line-height: 1.9;
+        }
+
+        .student-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: #4c1425;
+            margin: 13px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .course-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: #9c7725;
+            margin: 13px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            max-width: 700px;
+            margin: 15px auto;
+            color: #725f64;
+            font-size: 12px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .certificate-meta {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #725b62;
+        }
+
+        .certificate-meta strong {
+            color: #4c1425;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .signature {
+            width: 180px;
+            max-width: 100%;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4c1425;
+        }
+
+        .signature-line {
+            border-top: 1px solid #bca66b;
+            margin-bottom: 10px;
+        }
+
+        .signature small {
+            display: block;
+            color: #927b83;
+            font-size: 10px;
+            font-weight: 400;
+            margin-top: 4px;
+        }
+
+        .certificate-number {
+            margin-top: 25px;
+            color: #806d5d;
+            font-size: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 28px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border: none;
+            border-radius: 9px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-download {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #e63b5c;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: white;
+            color: #e63b5c;
+            border: 1px solid #f0cbd4;
+        }
+
+        .btn-back:hover {
+            background: #fff0f3;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 0;
+            color: #a58c95;
+            font-size: 11px;
+        }
+
+        /* PRINT / SAVE AS PDF */
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 8mm;
+            }
+
+            body {
+                background: white;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .navbar,
+            .page-heading,
+            .info-banner,
+            .action-buttons,
+            .footer {
+                display: none !important;
+            }
+
+            .page-container {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .certificate-wrapper {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .certificate {
+                min-height: 180mm;
+                padding: 25px;
+                border: 5px double #d4af37;
+                break-inside: avoid;
+            }
+
+            .academy-name {
+                font-size: 38px;
+            }
+
+            .certificate-title {
+                font-size: 34px;
+            }
+
+            .student-name {
+                font-size: 35px;
+            }
+
+            .course-name {
+                font-size: 26px;
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .page-container {
+                margin-top: 25px;
+                padding: 0 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 31px;
+            }
+
+            .certificate {
+                padding: 35px 15px;
+                min-height: 0;
+            }
+
+            .academy-name {
+                font-size: 30px;
+            }
+
+            .academy-subtitle {
+                font-size: 8px;
+                letter-spacing: 3px;
+            }
+
+            .certificate-title {
+                font-size: 29px;
+            }
+
+            .student-name {
+                font-size: 30px;
+            }
+
+            .course-name {
+                font-size: 23px;
+            }
+
+            .certificate-footer {
+                margin-top: 30px;
+            }
+
+            .signature {
+                width: 140px;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+            <i class="fa-solid fa-music brand-icon"></i>
+
+            <div>
+                <h2>Rhythm Dance</h2>
+                <p>DANCE ACADEMY</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'home1' %}">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="{% url 'certificate_list' %}">
+                <i class="fa-solid fa-award"></i>
+                Certificates
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="page-container">
+
+        <!-- PAGE HEADER -->
+
+        <header class="page-heading">
+
+            <div>
+                <h1>My Certificate</h1>
+
+                <p>
+                    Celebrate your achievement at Rhythm Dance Academy.
+                </p>
+            </div>
+
+            <a href="{% url 'home1' %}" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+
+        </header>
+
+
+        <!-- INFORMATION -->
+
+        <section class="info-banner">
+
+            <div class="info-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <h3>Your Course Achievement Certificate</h3>
+
+                <p>
+                    Your certificate is ready to print or save as a PDF.
+                    Click the Download Certificate button and choose
+                    "Save as PDF" in the print dialog.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- CERTIFICATE -->
+
+        <section class="certificate-wrapper">
+
+            <div class="certificate" id="certificate">
+
+                <div class="certificate-logo">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <h1 class="academy-name">
+                    Rhythm Dance Academy
+                </h1>
+
+                <p class="academy-subtitle">
+                    PASSION • RHYTHM • EXCELLENCE
+                </p>
+
+                <div class="gold-line"></div>
+
+                <h2 class="certificate-title">
+                    {{ certificate.certificate_name }}
+                </h2>
+
+                <p class="presented-text">
+                    This certificate is proudly presented to
+                </p>
+
+                <h2 class="student-name">
+                    {{ certificate.user.full_name }}
+                </h2>
+
+                <p class="presented-text">
+                    In recognition of achievement and successful participation
+                    in the dance course
+                </p>
+
+                <h3 class="course-name">
+                    {{ certificate.course.course_name }}
+                </h3>
+
+                <p class="presented-text">
+                    Instructor:
+                    <strong>
+                        {{ certificate.trainer.name|default:"Rhythm Dance Academy" }}
+                    </strong>
+                </p>
+
+                <div class="certificate-meta">
+
+                    <div>
+                        Grade:
+                        <strong>{{ certificate.grade }}</strong>
+                    </div>
+
+                    <div>
+                        Date of Issue:
+                        <strong>{{ certificate.issue_date|date:"d F Y" }}</strong>
+                    </div>
+
+                </div>
+
+                {% if certificate.description %}
+                    <p class="description">
+                        {{ certificate.description }}
+                    </p>
+                {% endif %}
+
+                <div class="certificate-footer">
+
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        Academy Authority
+                        <small>Rhythm Dance Academy</small>
+                    </div>
+
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        {{ certificate.issue_date|date:"d M Y" }}
+                        <small>Date of Issue</small>
+                    </div>
+
+                </div>
+
+                <p class="certificate-number">
+                    Certificate Number:
+                    {{ certificate.certificate_number }}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTONS -->
+
+        <div class="action-buttons">
+
+            <a href="{% url 'home1' %}" class="btn btn-back">
+                <i class="fa-solid fa-house"></i>
+                Back to Home
+            </a>
+
+            <button type="button"
+                    class="btn btn-download"
+                    onclick="window.print()">
+                <i class="fa-solid fa-download"></i>
+                Download Certificate / Save as PDF
+            </button>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            © {% now "Y" %} Rhythm Dance Academy. All rights reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>

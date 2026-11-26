@@ -1,0 +1,392 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reply Message | Rhythm Dance Academy</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #e63b5c;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .page-header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .customer-info {
+            background: #fff5f7;
+            border-left: 4px solid #e63b5c;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .customer-info h3 {
+            color: #e63b5c;
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            width: 120px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .info-value {
+            color: #333;
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .original-message {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            resize: vertical;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #e63b5c;
+            box-shadow: 0 0 0 3px rgba(230, 59, 92, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-family: "Poppins", sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-back {
+            background: #eee;
+            color: #555;
+        }
+
+        .btn-back:hover {
+            background: #ddd;
+        }
+
+        .btn-send {
+            background: #e63b5c;
+            color: white;
+        }
+
+        .btn-send:hover {
+            background: #c92e4d;
+            transform: translateY(-1px);
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .message.error {
+            background: #ffe5e9;
+            color: #c62828;
+        }
+
+        .message.success {
+            background: #e5f8ec;
+            color: #218838;
+        }
+
+        .required {
+            color: red;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .info-row {
+                display: block;
+            }
+
+            .info-label {
+                width: auto;
+                margin-bottom: 3px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <h1>
+            <i class="fa-solid fa-reply"></i>
+            Reply to Message
+        </h1>
+
+        <p>
+            Send a reply to the customer.
+        </p>
+
+    </div>
+
+
+    <!-- Django Messages -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <div class="card">
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div class="customer-info">
+
+            <h3>
+                <i class="fa-solid fa-user"></i>
+                Customer Details
+            </h3>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Name:
+                </div>
+
+                <div class="info-value">
+                    {{ contact.name }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Email:
+                </div>
+
+                <div class="info-value">
+                    {{ contact.email }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Phone:
+                </div>
+
+                <div class="info-value">
+                    {{ contact.contact_no }}
+                </div>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <div class="info-label">
+                    Message:
+                </div>
+
+                <div class="info-value">
+
+                    <div class="original-message">
+                        {{ contact.message }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPLY FORM -->
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="reply">
+
+                    Reply Message
+
+                    <span class="required">*</span>
+
+                </label>
+
+                <textarea
+                    id="reply"
+                    name="reply"
+                    placeholder="Type your reply here..."
+                    required
+                >{{ contact.reply_message }}</textarea>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <a
+                    href=""
+                    class="btn btn-back"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-send"
+                >
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Reply
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

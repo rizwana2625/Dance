@@ -1,0 +1,82 @@
+ 
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Certificate | Rhythm Dance Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: #fff5f7; color: #2d0a12; padding: 35px 15px; }
+        .container { max-width: 720px; margin: auto; }
+        .top { text-align: center; margin-bottom: 25px; }
+        .top h1 { font-family: 'Cormorant Garamond', serif; font-size: 38px; color: #e63b5c; }
+        .top p { color: #72535b; font-size: 14px; margin-top: 8px; }
+        .card { background: white; border-radius: 18px; padding: 30px; box-shadow: 0 10px 35px #2d0a1210; }
+        .field { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+        input, select, textarea { width: 100%; padding: 13px 14px; border: 1px solid #ead6dc; border-radius: 9px; font: inherit; font-size: 14px; outline: none; background: #fff; }
+        input:focus, select:focus, textarea:focus { border-color: #ff4d6d; }
+        input[readonly] { background: #fff5f7; color: #72535b; }
+        textarea { min-height: 100px; resize: vertical; }
+        .btn { display: inline-block; width: 100%; border: 0; border-radius: 9px; background: #ff4d6d; color: white; font: inherit; font-weight: 600; padding: 14px; cursor: pointer; text-decoration: none; text-align: center; }
+        .btn:hover { background: #e63b5c; }
+        .back { display: block; margin-top: 17px; text-align: center; color: #e63b5c; text-decoration: none; font-size: 14px; }
+        .message { padding: 12px; border-radius: 8px; margin-bottom: 16px; background: #fff0f1; color: #a21d38; font-size: 13px; }
+        @media(max-width: 500px) { .card { padding: 20px; } .top h1 { font-size: 32px; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top">
+        <h1>Rhythm Dance Academy</h1>
+        <p>Apply for your dance course completion certificate</p>
+    </div>
+
+    <div class="card">
+        <h2 style="font-size:20px; margin-bottom:22px;">Certificate Application</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="field">
+                <label for="full_name">Full Name</label>
+                <input id="full_name" type="text" value="{{ user.full_name }}" readonly>
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" value="{{ user.email }}" readonly>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone Number</label>
+                <input id="phone" type="text" value="{{ user.phone }}" readonly>
+            </div>
+
+            <div class="field">
+                <label for="course">Select Course *</label>
+                <select id="course" name="course" required>
+                    <option value="">-- Select Your Course --</option>
+                    {% for course in courses %}
+                        <option value="{{ course.id }}">{{ course.course_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button class="btn" type="submit">Submit Application</button>
+        </form>
+
+        <a class="back" href="{% url 'profile' %}"> Back to Profile</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,406 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Successful | Rhythm Dance Academy</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        /* =====================================================
+           SUCCESS CARD
+        ====================================================== */
+
+        .success-card {
+
+            background: #ffffff;
+
+            width: 100%;
+            max-width: 520px;
+
+            padding: 45px 35px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.12);
+
+            animation: cardAppear 0.6s ease;
+        }
+
+
+        /* =====================================================
+           SUCCESS ICON
+        ====================================================== */
+
+        .icon {
+
+            width: 85px;
+            height: 85px;
+
+            border-radius: 50%;
+
+            background: #28a745;
+
+            color: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            font-size: 45px;
+            font-weight: bold;
+
+            box-shadow:
+                0 8px 20px rgba(40, 167, 69, 0.25);
+        }
+
+
+        /* =====================================================
+           HEADING
+        ====================================================== */
+
+        h1 {
+
+            color: #28a745;
+
+            font-size: 32px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =====================================================
+           TEXT
+        ====================================================== */
+
+        p {
+
+            color: #666666;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =====================================================
+           COURSE NAME
+        ====================================================== */
+
+        .course {
+
+            font-weight: bold;
+
+            color: #e63b5c;
+        }
+
+
+        /* =====================================================
+           PAYMENT AMOUNT
+        ====================================================== */
+
+        .amount {
+
+            font-size: 30px;
+
+            font-weight: bold;
+
+            color: #222222;
+
+            margin: 25px 0;
+
+            padding: 15px;
+
+            background: #fff5f7;
+
+            border-radius: 12px;
+
+            border: 1px solid #ffd6df;
+        }
+
+
+        /* =====================================================
+           HOME BUTTON
+        ====================================================== */
+
+        .btn {
+
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            background: #e63b5c;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+            margin-top: 10px;
+        }
+
+
+        .btn:hover {
+
+            background: #c92d4c;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 18px rgba(230, 59, 92, 0.25);
+        }
+
+
+        /* =====================================================
+           PAYMENT INFO
+        ====================================================== */
+
+        .payment-info {
+
+            margin: 20px 0;
+
+            padding: 15px;
+
+            background: #f8f9fa;
+
+            border-radius: 10px;
+
+            color: #555;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           ANIMATION
+        ====================================================== */
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ====================================================== */
+
+        @media (max-width: 576px) {
+
+            .success-card {
+
+                padding: 35px 22px;
+
+                border-radius: 18px;
+            }
+
+
+            .icon {
+
+                width: 75px;
+                height: 75px;
+
+                font-size: 38px;
+            }
+
+
+            h1 {
+
+                font-size: 26px;
+            }
+
+
+            p {
+
+                font-size: 15px;
+            }
+
+
+            .amount {
+
+                font-size: 25px;
+            }
+
+
+            .btn {
+
+                width: 100%;
+
+                padding: 13px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         PAYMENT SUCCESS CARD
+    ====================================================== -->
+
+    <div class="success-card">
+
+
+        <!-- Success Icon -->
+
+        <div class="icon">
+            ✓
+        </div>
+
+
+        <!-- Heading -->
+
+        <h1>
+            Payment Successful!
+        </h1>
+
+
+        <!-- User Greeting -->
+
+        <p>
+
+            Thank you,
+
+            <strong>
+                {{ user.full_name }}
+            </strong>.
+
+        </p>
+
+
+        <!-- Course Information -->
+
+        {% if course %}
+
+        <p>
+
+            Your payment for
+
+            <span class="course">
+
+                {{ course.course_name }}
+
+            </span>
+
+            has been completed successfully.
+
+        </p>
+
+        {% else %}
+
+        <p>
+            Your payment has been completed successfully.
+        </p>
+
+        {% endif %}
+
+
+        <!-- Payment Amount -->
+
+        {% if payment %}
+
+        <div class="amount">
+
+            ₹{{ payment.amount }}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Payment Status -->
+
+        {% if payment %}
+
+        <div class="payment-info">
+
+            <strong>
+                Payment Status:
+            </strong>
+
+            Successful
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Back To Home -->
+
+        <a href="{% url 'home1' %}"
+           class="btn">
+
+            Back to Home
+
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>
+

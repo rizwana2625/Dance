@@ -1,0 +1,1260 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Complaints | Rhythm Dance Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f5f7fb;
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            padding: 25px 17px;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #ff4d6d;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 9px;
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .menu a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #e63b5c;
+            color: white;
+        }
+
+        /* MAIN */
+
+        .main {
+            width: calc(100% - 245px);
+            margin-left: 245px;
+            padding: 28px;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .page-title-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: #ffe5eb;
+            color: #e63b5c;
+            border-radius: 12px;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: 23px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .count-box {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 13px 17px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+
+        .count-box i {
+            color: #e63b5c;
+            margin-right: 7px;
+        }
+
+        /* ALERTS */
+
+        .alerts {
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-error,
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #854d0e;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eef1f5;
+            border-radius: 13px;
+            padding: 19px;
+            box-shadow: 0 5px 18px #0f172a08;
+            transition: 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px #0f172a12;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #0f172a;
+            font-size: 25px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .total .stat-icon {
+            background: #ffe5eb;
+            color: #e63b5c;
+        }
+
+        .pending .stat-icon {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .progress .stat-icon {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .resolved .stat-icon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        /* TABLE */
+
+        .table-card {
+            background: white;
+            border: 1px solid #eef1f5;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 8px 28px #0f172a0b;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h2 {
+            color: #0f172a;
+            font-size: 19px;
+        }
+
+        .table-heading h2 i {
+            color: #e63b5c;
+            margin-right: 8px;
+        }
+
+        .table-heading p {
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 13px;
+            border-radius: 9px;
+            width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .search-box i {
+            color: #e63b5c;
+        }
+
+        /* TABLE DESIGN */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1000px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #0f172a;
+            color: white;
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: center;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5e7eb;
+            color: #334155;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        tbody tr:hover {
+            background: #fff1f4;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .student-email {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .complaint-text {
+            max-width: 220px;
+            min-width: 170px;
+            color: #64748b;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            margin: auto;
+        }
+
+        .replied-text {
+            color: #15803d;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .not-replied {
+            color: #94a3b8;
+            white-space: nowrap;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .view-btn {
+            background: #ffe5eb;
+            color: #e63b5c;
+            margin-right: 4px;
+        }
+
+        .view-btn:hover {
+            background: #ffd5df;
+        }
+
+        .reply-btn {
+            background: #e63b5c;
+            color: white;
+        }
+
+        .reply-btn:hover {
+            background: #c92e4c;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY */
+
+        .empty {
+            padding: 45px 15px;
+            text-align: center;
+        }
+
+        .empty i {
+            display: block;
+            font-size: 35px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+            color: #94a3b8;
+        }
+
+        /* MODALS */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 460px;
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px #0f172a30;
+        }
+
+        .modal-content h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 i {
+            color: #e63b5c;
+            margin-right: 7px;
+        }
+
+        .modal-content label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            margin: 15px 0 8px;
+        }
+
+        .modal-content textarea,
+        .modal-content select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            color: #334155;
+            background: white;
+        }
+
+        .modal-content textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .modal-content textarea:focus,
+        .modal-content select:focus {
+            border-color: #e63b5c;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px 0 10px;
+            color: #94a3b8;
+        }
+
+        .footer span {
+            color: #e63b5c;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                bottom: auto;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 19px;
+            }
+
+            .table-card {
+                padding: 13px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Rhythm <span>Admin</span>
+        </div>
+
+        <nav class="menu">
+
+            <a href="{% url 'admin_dashboard' %}">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'admin_dashboard' %}">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="{% url 'course_list' %}">
+                <i class="fas fa-music"></i>
+                <span>Classes</span>
+            </a>
+
+            <a href="{% url 'admin_join' %}">
+                <i class="fas fa-user-plus"></i>
+                <span>Registrations</span>
+            </a>
+
+            <a href="{% url 'admin_payment' %}">
+                <i class="fas fa-credit-card"></i>
+                <span>Payments</span>
+            </a>
+
+            <a href="{% url 'admin_messages' %}">
+                <i class="fas fa-envelope"></i>
+                <span>Messages</span>
+            </a>
+
+            <a href="{% url 'instructor_list' %}">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Instructor</span>
+            </a>
+
+            <a href="{% url 'admin_attendance' %}">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="{% url 'certificate_applications' %}">
+                <i class="fas fa-certificate"></i>
+                <span>Certificate</span>
+            </a>
+
+            <a href="{% url 'admin_complaints' %}" class="active">
+                <i class="fas fa-comments"></i>
+                <span>Manage Complaints</span>
+            </a>
+
+            <a href="{% url 'admin_logout' %}">
+                <i class="fas fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <div class="page-title-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+
+                <div>
+                    <h1>Manage Complaints</h1>
+
+                    <p class="subtitle">
+                        Review student complaints and manage their responses.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="count-box">
+                <i class="fas fa-comments"></i>
+                Total Complaints:
+                <strong>{{ total_complaints }}</strong>
+            </div>
+
+        </div>
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            <div class="alerts">
+
+                {% for message in messages %}
+
+                    <div class="alert
+                        {% if message.tags == 'success' %}
+                            alert-success
+                        {% elif message.tags == 'error' %}
+                            alert-error
+                        {% elif message.tags == 'warning' %}
+                            alert-warning
+                        {% else %}
+                            alert-info
+                        {% endif %}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card total">
+                <div class="stat-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h2>{{ total_complaints }}</h2>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="stat-card pending">
+                <div class="stat-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h2>{{ pending_complaints }}</h2>
+                <p>Pending Complaints</p>
+            </div>
+
+            <div class="stat-card progress">
+                <div class="stat-icon">
+                    <i class="fas fa-spinner"></i>
+                </div>
+                <h2>{{ in_progress_complaints }}</h2>
+                <p>In Progress</p>
+            </div>
+
+            <div class="stat-card resolved">
+                <div class="stat-icon">
+                    <i class="fas fa-circle-check"></i>
+                </div>
+                <h2>{{ resolved_complaints }}</h2>
+                <p>Resolved Complaints</p>
+            </div>
+
+        </section>
+
+        <!-- COMPLAINT TABLE -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>
+                        <i class="fas fa-list"></i>
+                        Student Complaints
+                    </h2>
+
+                    <p>
+                        View student details, complaints and admin replies.
+                    </p>
+                </div>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search student or complaint..."
+                        autocomplete="off">
+
+                    <i class="fas fa-search"></i>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table id="complaintTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>SL NO</th>
+                            <th>STUDENT DETAILS</th>
+                            <th>COMPLAINT</th>
+                            <th>DATE</th>
+                            <th>ADMIN REPLY</th>
+                            <th>ACTION</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                            <tr class="complaint-row">
+
+                                <td>
+                                    {{ forloop.counter }}
+                                </td>
+
+                                <!-- STUDENT DETAILS -->
+
+                                <td>
+
+                                    <div class="student-name">
+
+                                        {% if complaint.user.full_name %}
+                                            {{ complaint.user.full_name }}
+                                        {% else %}
+                                            {{ complaint.user.username }}
+                                        {% endif %}
+
+                                    </div>
+
+                                    <div class="student-email">
+                                        {{ complaint.user.email }}
+                                    </div>
+
+                                </td>
+
+                                <!-- COMPLAINT -->
+
+                                <td>
+
+                                    <div class="complaint-text">
+                                        {{ complaint.description|truncatechars:65 }}
+                                    </div>
+
+                                </td>
+
+                                <!-- DATE -->
+
+                                <td>
+                                    {{ complaint.created_at|date:"d M Y" }}
+                                </td>
+
+                                <!-- ADMIN REPLY -->
+
+                                <td>
+
+                                    {% if complaint.admin_reply %}
+
+                                        <span class="replied-text">
+                                            <i class="fas fa-check-circle"></i>
+                                            Replied
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="not-replied">
+                                            <i class="fas fa-clock"></i>
+                                            Not Replied
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ACTION -->
+
+                                <td>
+
+                                    <button
+                                        type="button"
+                                        class="btn view-btn view-complaint-btn"
+                                        data-description="{{ complaint.description|default_if_none:''|escape }}"
+                                        data-reply="{{ complaint.admin_reply|default_if_none:''|escape }}">
+
+                                        <i class="fas fa-eye"></i>
+                                        View
+
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        class="btn reply-btn reply-complaint-btn"
+                                        data-id="{{ complaint.id }}"
+                                        data-status="{{ complaint.status|default:'Pending'|escape }}"
+                                        data-reply="{{ complaint.admin_reply|default_if_none:''|escape }}">
+
+                                        <i class="fas fa-reply"></i>
+                                        Reply
+
+                                    </button>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="6">
+
+                                    <div class="empty">
+
+                                        <i class="fas fa-inbox"></i>
+
+                                        <h3>No Complaints Found</h3>
+
+                                        <p>
+                                            Student complaints will appear here.
+                                        </p>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+                <!-- SEARCH EMPTY MESSAGE -->
+
+                <div id="noSearchResult" class="empty" style="display:none;">
+
+                    <i class="fas fa-search"></i>
+
+                    <h3>No Matching Complaints</h3>
+
+                    <p>Try searching with another keyword.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            &copy; 2026 <span>Rhythm Dance Academy</span>.
+            All rights reserved.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- VIEW COMPLAINT MODAL -->
+
+<div class="modal" id="viewModal">
+
+    <div class="modal-content">
+
+        <h2>
+            <i class="fas fa-eye"></i>
+            Complaint Details
+        </h2>
+
+        <label for="viewDescription">
+            Complaint Description
+        </label>
+
+        <textarea id="viewDescription" readonly></textarea>
+
+        <label for="viewReply">
+            Admin Reply
+        </label>
+
+        <textarea
+            id="viewReply"
+            readonly
+            placeholder="No reply has been sent yet."></textarea>
+
+        <div class="modal-buttons">
+
+            <button
+                type="button"
+                class="btn cancel-btn"
+                onclick="closeModal('viewModal')">
+
+                <i class="fas fa-xmark"></i>
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- REPLY COMPLAINT MODAL -->
+
+<div class="modal" id="replyModal">
+
+    <div class="modal-content">
+
+        <h2>
+            <i class="fas fa-reply"></i>
+            Reply to Complaint
+        </h2>
+
+        <form method="POST" action="{% url 'admin_complaints' %}">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="complaint_id"
+                id="complaintId">
+
+            <!-- STATUS DROPDOWN -->
+
+            <label for="complaintStatus">
+                Complaint Status
+            </label>
+
+            <select name="status" id="complaintStatus" required>
+
+                <option value="Pending">Pending</option>
+                <option value="In-Progress">In Progress</option>
+                <option value="Replied">Replied</option>
+                <option value="Resolved">Resolved</option>
+
+            </select>
+
+            <!-- ADMIN REPLY -->
+
+            <label for="adminReply">
+                Admin Reply
+            </label>
+
+            <textarea
+                name="admin_reply"
+                id="adminReply"
+                placeholder="Write your reply to the student..."
+                required></textarea>
+
+            <div class="modal-buttons">
+
+                <button
+                    type="button"
+                    class="btn cancel-btn"
+                    onclick="closeModal('replyModal')">
+
+                    Cancel
+
+                </button>
+
+                <button type="submit" class="btn reply-btn">
+
+                    <i class="fas fa-paper-plane"></i>
+                    Send Reply
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    // =========================================
+    // SEARCH COMPLAINTS
+    // =========================================
+
+    const searchInput = document.getElementById("searchInput");
+
+    const complaintRows = document.querySelectorAll(
+        "#complaintTable tbody .complaint-row"
+    );
+
+    const noSearchResult = document.getElementById("noSearchResult");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchValue = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        complaintRows.forEach(function (row) {
+
+            const rowText = row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+
+                row.style.display = "";
+                visibleCount++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+        noSearchResult.style.display =
+            (visibleCount === 0 && complaintRows.length > 0)
+                ? "block"
+                : "none";
+
+    });
+
+
+    // =========================================
+    // VIEW COMPLAINT
+    // =========================================
+
+    document.querySelectorAll(".view-complaint-btn").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            document.getElementById("viewDescription").value =
+                this.dataset.description || "";
+
+            document.getElementById("viewReply").value =
+                this.dataset.reply || "No reply has been sent yet.";
+
+            document.getElementById("viewModal").classList.add("show");
+
+        });
+
+    });
+
+
+    // =========================================
+    // OPEN REPLY MODAL
+    // =========================================
+
+    document.querySelectorAll(".reply-complaint-btn").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            document.getElementById("complaintId").value =
+                this.dataset.id || "";
+
+            const statusSelect = document.getElementById("complaintStatus");
+
+            const currentStatus = this.dataset.status || "Pending";
+
+            // Select matching status safely
+
+            const validStatus = Array.from(statusSelect.options).some(
+                option => option.value === currentStatus
+            );
+
+            statusSelect.value = validStatus ? currentStatus : "Pending";
+
+            document.getElementById("adminReply").value =
+                this.dataset.reply || "";
+
+            document.getElementById("replyModal").classList.add("show");
+
+        });
+
+    });
+
+
+    // =========================================
+    // CLOSE MODAL
+    // =========================================
+
+    function closeModal(modalId) {
+
+        const modal = document.getElementById(modalId);
+
+        if (modal) {
+            modal.classList.remove("show");
+        }
+
+    }
+
+
+    // =========================================
+    // CLOSE MODAL WHEN CLICKING OUTSIDE
+    // =========================================
+
+    window.addEventListener("click", function (event) {
+
+        if (event.target.classList.contains("modal")) {
+
+            event.target.classList.remove("show");
+
+        }
+
+    });
+
+
+    // =========================================
+    // CLOSE MODAL USING ESCAPE KEY
+    // =========================================
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            document.querySelectorAll(".modal").forEach(function (modal) {
+
+                modal.classList.remove("show");
+
+            });
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

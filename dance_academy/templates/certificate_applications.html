@@ -1,0 +1,917 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate Applications | Rhythm Dance Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f5f7fb;
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            padding: 25px 17px;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #ff4d6d;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 9px;
+            transition: 0.3s;
+            font-size: 13px;
+        }
+
+        .menu a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #e63b5c;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            width: calc(100% - 245px);
+            margin-left: 245px;
+            padding: 28px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .page-title-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            background: #ffe5eb;
+            color: #e63b5c;
+            border-radius: 12px;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: 23px;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .top-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: white;
+            background: #e63b5c;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .top-link:hover {
+            background: #c92e4c;
+            transform: translateY(-2px);
+        }
+
+        /* DJANGO MESSAGES */
+
+        .alerts {
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alert-error,
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #854d0e;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        /* SUMMARY CARDS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #eef1f5;
+            border-radius: 13px;
+            padding: 19px;
+            box-shadow: 0 5px 18px #0f172a08;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px #0f172a12;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #0f172a;
+            font-size: 25px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .total .stat-icon {
+            background: #ffe5eb;
+            color: #e63b5c;
+        }
+
+        .pending .stat-icon {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .accepted .stat-icon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .rejected .stat-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* TABLE CARD */
+
+        .table-card {
+            background: white;
+            border: 1px solid #eef1f5;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 8px 28px #0f172a0b;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .table-heading h2 {
+            color: #0f172a;
+            font-size: 19px;
+        }
+
+        .table-heading h2 i {
+            color: #e63b5c;
+            margin-right: 8px;
+        }
+
+        .table-heading p {
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #0f172a;
+            color: white;
+        }
+
+        th {
+            padding: 15px 12px;
+            text-align: center;
+            white-space: nowrap;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 14px 12px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 12px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        tbody tr:hover {
+            background: #fff1f4;
+        }
+
+        .name-cell {
+            color: #0f172a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .email-cell {
+            min-width: 180px;
+        }
+
+        .course-cell {
+            color: #e63b5c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* STATUS */
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #854d0e;
+        }
+
+        .status-accepted {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            border-radius: 7px;
+            padding: 8px 11px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: "Poppins", sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .accept {
+            background: #15803d;
+        }
+
+        .accept:hover {
+            background: #166534;
+        }
+
+        .reject {
+            background: #e63b5c;
+        }
+
+        .reject:hover {
+            background: #c92e4c;
+        }
+
+        .create {
+            background: #0f172a;
+        }
+
+        .create:hover {
+            background: #e63b5c;
+            transform: translateY(-2px);
+        }
+
+        .muted {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* EMPTY TABLE */
+
+        .empty {
+            padding: 45px 15px;
+            text-align: center;
+        }
+
+        .empty i {
+            display: block;
+            font-size: 35px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+            color: #94a3b8;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 25px 0 10px;
+            color: #94a3b8;
+        }
+
+        .footer span {
+            color: #e63b5c;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                bottom: auto;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .main {
+                width: 100%;
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .table-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 19px;
+            }
+
+            .table-card {
+                padding: 13px;
+            }
+
+            .top-link {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Rhythm <span>Admin</span>
+        </div>
+
+        <nav class="menu">
+
+            <a href="{% url 'admin_dashboard' %}">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="{% url 'admin_users' %}">
+                <i class="fa-solid fa-users"></i>
+                Users
+            </a>
+
+            <a href="{% url 'course_list' %}">
+                <i class="fa-solid fa-music"></i>
+                Classes
+            </a>
+
+            <a href="{% url 'admin_join' %}">
+                <i class="fa-solid fa-user-plus"></i>
+                Registrations
+            </a>
+
+            <a href="{% url 'admin_payment' %}">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Payments
+            </a>
+
+            <a href="{% url 'admin_messages' %}">
+                <i class="fa-solid fa-envelope"></i>
+                Messages
+            </a>
+
+            <a href="{% url 'admin_complaints' %}">
+                <i class="fa-solid fa-headset"></i>
+                Complaints
+            </a>
+
+            <a href="{% url 'instructor_list' %}">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                Instructor
+            </a>
+
+            <a href="{% url 'admin_attendance' %}">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Attendance
+            </a>
+
+            <a href="{% url 'certificate_applications' %}" class="active">
+                <i class="fa-solid fa-file-circle-check"></i>
+                Certificate 
+            </a>
+
+
+
+            <a href="{% url 'logout_fun' %}">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <div class="page-title-icon">
+                    <i class="fa-solid fa-certificate"></i>
+                </div>
+
+                <div>
+                    <h1>Certificate Applications</h1>
+
+                    <p class="subtitle">
+                        Review student applications and manage certificate creation.
+                    </p>
+                </div>
+
+            </div>
+
+            <a class="top-link" href="{% url 'certificate_list' %}">
+                <i class="fa-solid fa-award"></i>
+                View Certificates
+            </a>
+
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+        <div class="alerts">
+
+            {% for message in messages %}
+            <div class="alert
+                {% if message.tags == 'success' %}
+                    alert-success
+                {% elif message.tags == 'error' %}
+                    alert-error
+                {% elif message.tags == 'warning' %}
+                    alert-warning
+                {% else %}
+                    alert-info
+                {% endif %}">
+
+                {{ message }}
+
+            </div>
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card total">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                </div>
+
+                <h2>{{ total_applications }}</h2>
+                <p>Total Applications</p>
+            </div>
+
+            <div class="stat-card pending">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <h2>{{ pending_count }}</h2>
+                <p>Pending Applications</p>
+            </div>
+
+            <div class="stat-card accepted">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <h2>{{ accepted_count }}</h2>
+                <p>Accepted Applications</p>
+            </div>
+
+            <div class="stat-card rejected">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+
+                <h2>{{ rejected_count }}</h2>
+                <p>Rejected Applications</p>
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION TABLE -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h2>
+                        <i class="fa-solid fa-list"></i>
+                        Student Certificate Applications
+                    </h2>
+
+                    <p>
+                        Review student details, application status and create certificates.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SL NO</th>
+                            <th>STUDENT NAME</th>
+                            <th>EMAIL</th>
+                            <th>PHONE</th>
+                            <th>COURSE</th>
+                            <th>APPLIED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <td class="name-cell">
+                                {{ application.full_name }}
+                            </td>
+
+                            <td class="email-cell">
+                                {{ application.email }}
+                            </td>
+
+                            <td>
+                                {{ application.phone|default:"Not provided" }}
+                            </td>
+
+                            <td class="course-cell">
+                                {{ application.course.course_name|default:"Not available" }}
+                            </td>
+
+                            <td>
+                                {{ application.applied_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+
+                                {% if application.status == "Pending" %}
+
+                                    <span class="badge status-pending">
+                                        <i class="fa-solid fa-clock"></i>
+                                        Pending
+                                    </span>
+
+                                {% elif application.status == "Accepted" %}
+
+                                    <span class="badge status-accepted">
+                                        <i class="fa-solid fa-check-circle"></i>
+                                        Accepted
+                                    </span>
+
+                                {% elif application.status == "Rejected" %}
+
+                                    <span class="badge status-rejected">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge status-pending">
+                                        {{ application.status|default:"Unknown" }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <div class="actions">
+
+                                    {% if application.status == "Pending" %}
+
+                                        <form method="POST"
+                                              action="{% url 'update_certificate_application' application.id 'Accepted' %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn accept">
+                                                <i class="fa-solid fa-check"></i>
+                                                Accept
+                                            </button>
+
+                                        </form>
+
+                                        <form method="POST"
+                                              action="{% url 'update_certificate_application' application.id 'Rejected' %}">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn reject">
+                                                <i class="fa-solid fa-xmark"></i>
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    {% elif application.status == "Accepted" %}
+
+                                        <a class="btn create"
+                                           href="{% url 'add_certificate' application_id=application.id %}">
+
+                                            <i class="fa-solid fa-certificate"></i>
+                                            Create Certificate
+
+                                        </a>
+
+                                    {% elif application.status == "Rejected" %}
+
+                                        <span class="muted">
+                                            <i class="fa-solid fa-ban"></i>
+                                            Application rejected
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="muted">
+                                            Unknown status
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="8" class="empty">
+
+                                <i class="fa-solid fa-folder-open"></i>
+
+                                <h3>No Certificate Applications Found</h3>
+
+                                <p>
+                                    Student certificate applications will appear here.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+            &copy; 2026 <span>Rhythm Dance Academy</span>.
+            All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

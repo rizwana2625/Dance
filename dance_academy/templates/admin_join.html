@@ -1,0 +1,1195 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Management | Rhythm Dance Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fb;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #0f172a, #1e293b);
+            padding: 25px 15px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 20px rgba(15,23,42,0.15);
+        }
+
+        .logo {
+            text-align: center;
+            padding: 10px 5px 30px;
+            color: white;
+        }
+
+        .logo i {
+            font-size: 35px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        .logo h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+        }
+
+        .logo p {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+        }
+
+        .menu-title {
+            color: #94a3b8;
+            font-size: 11px;
+            margin: 15px 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            margin-bottom: 7px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar a i {
+            width: 20px;
+            font-size: 15px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #e63b5c;
+            color: white;
+            box-shadow: 0 5px 15px rgba(230,59,92,0.30);
+            transform: translateX(4px);
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            color: #0f172a;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px 16px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(15,23,42,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .admin-profile i {
+            background: #ffe5eb;
+            color: #e63b5c;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .admin-profile span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(15,23,42,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 24px rgba(15,23,42,0.10);
+        }
+
+        .stat-card h3 {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            margin-top: 7px;
+            color: #0f172a;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .purple { background: #ffe5eb; color: #ff4d6d; }
+        .orange { background: #fff1df; color: #d98236; }
+        .green { background: #e3f5eb; color: #268653; }
+        .red { background: #fce8ec; color: #ca4c63; }
+
+        /* MESSAGES */
+
+        .message-container {
+            margin-bottom: 18px;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            border-left: 4px solid;
+        }
+
+        .alert.success {
+            background: #e3f5eb;
+            color: #268653;
+            border-color: #268653;
+        }
+
+        .alert.error {
+            background: #fce8ec;
+            color: #ca4c63;
+            border-color: #ca4c63;
+        }
+
+        .alert.warning {
+            background: #fff1df;
+            color: #c47a20;
+            border-color: #d98236;
+        }
+
+        .alert.info {
+            background: #eaf2ff;
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        /* CONTENT */
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(15,23,42,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .card-header h2 {
+            font-size: 19px;
+            color: #0f172a;
+        }
+
+        .card-header p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* FILTERS */
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 13px;
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 12px 11px 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+            color: #0f172a;
+        }
+
+        .search-box input:focus,
+        .filters select:focus {
+            border-color: #e63b5c;
+            box-shadow: 0 0 0 3px rgba(230,59,92,0.10);
+        }
+
+        .filters select {
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 9px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1250px;
+        }
+
+        thead {
+            background: #0f172a;
+            color: white;
+        }
+
+        th {
+            padding: 15px 13px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 13px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+
+        tbody tr:hover {
+            background: #fff1f4;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .course-name {
+            font-weight: 600;
+            color: #e63b5c;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff2df;
+            color: #c47a20;
+        }
+
+        .status-accepted {
+            background: #e3f5eb;
+            color: #268653;
+        }
+
+        .status-rejected {
+            background: #fce8ec;
+            color: #ca4c63;
+        }
+
+        /* PROGRESS */
+
+        .progress-info {
+            min-width: 100px;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            margin-bottom: 6px;
+            color: #e63b5c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            height: 6px;
+            width: 90px;
+            background: #ffe5eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e63b5c, #ff8299);
+            border-radius: 10px;
+        }
+
+        /* COMPLETION */
+
+        .completion-message {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .completion-message.completed {
+            background: #e3f5eb;
+            color: #268653;
+        }
+
+        .completion-message.in-progress {
+            background: #fff1df;
+            color: #c47a20;
+        }
+
+        .completion-message.not-started {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        /* BUTTONS */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 7px 9px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view {
+            background: #ffe5eb;
+            color: #e63b5c;
+        }
+
+        .btn-accept {
+            background: #e3f5eb;
+            color: #268653;
+        }
+
+        .btn-reject {
+            background: #fce8ec;
+            color: #ca4c63;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .empty-row {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+        }
+
+        .empty-row i {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width:768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .logo h2,
+            .logo p,
+            .menu-title,
+            .sidebar a span {
+                display: none;
+            }
+
+            .logo i {
+                font-size: 25px;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .sidebar a i {
+                width: auto;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 20px 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 28px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card h2 {
+                font-size: 22px;
+            }
+
+            .content-card {
+                padding: 15px;
+            }
+        }
+
+        @media(max-width:450px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .search-box,
+            .filters select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-music"></i>
+            <h2>Rhythm Dance</h2>
+            <p>ACADEMY</p>
+        </div>
+
+        <a href="{% url 'admin_dashboard' %}">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Courses</span>
+        </a>
+
+        <a href="{% url 'admin_join' %}" class="active">
+            <i class="fa-solid fa-users"></i>
+            <span>Registrations</span>
+        </a>
+
+        <a href="{% url 'admin_payment' %}">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Payments</span>
+        </a>
+
+        <a href="{% url 'admin_messages' %}">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Messages</span>
+        </a>
+
+        <a href="{% url 'instructor_list' %}">
+            <i class="fa-solid fa-person-chalkboard"></i>
+            <span>Instructors</span>
+        </a>
+
+        <a href="{% url 'admin_attendance' %}">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Attendance</span>
+        </a>
+
+        <a href="{% url 'certificate_applications' %}">
+            <i class="fa-solid fa-certificate"></i>
+            <span>Certificates</span>
+        </a>
+
+        <a href="{% url 'admin_complaints' %}">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>Complaints</span>
+        </a>
+
+        <div class="menu-title">Account</div>
+
+        <a href="{% url 'admin_logout' %}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-heading">
+                <h1>Registration Management</h1>
+                <p>Manage student registrations and course progress.</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Administrator</span>
+            </div>
+
+        </div>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        <div class="message-container">
+
+            {% if messages %}
+                {% for message in messages %}
+
+                    <div class="alert {{ message.tags }}">
+                        <i class="fa-solid fa-circle-info"></i>
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+
+        </div>
+
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div>
+                    <h3>Total Registrations</h3>
+                    <h2>{{ total_registrations|default:0 }}</h2>
+                </div>
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3>Pending Registrations</h3>
+                    <h2>{{ pending_count|default:0 }}</h2>
+                </div>
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3>Accepted Registrations</h3>
+                    <h2>{{ accepted_count|default:0 }}</h2>
+                </div>
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <h3>Rejected Registrations</h3>
+                    <h2>{{ rejected_count|default:0 }}</h2>
+                </div>
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRATION TABLE -->
+
+        <section class="content-card">
+
+            <div class="card-header">
+                <div>
+                    <h2>Student Registrations</h2>
+                    <p>View and manage all student course applications.</p>
+                </div>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <div class="filters">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search student or course..."
+                           oninput="applyFilters()">
+                </div>
+
+                <select id="statusFilter" onchange="applyFilters()">
+                    <option value="all">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <select id="paymentFilter" onchange="applyFilters()">
+                    <option value="all">All Payments</option>
+                    <option value="paid">Paid</option>
+                    <option value="pending">Pending</option>
+                    <option value="failed">Failed</option>
+                    <option value="not paid">Not Paid</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+
+            <div class="table-wrapper">
+
+                <table id="registrationTable">
+
+                    <thead>
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Payment</th>
+                            <th>Registration Status</th>
+                            <th>Course Progress</th>
+                            <th>Completion Date</th>
+                            <th>Course Completion</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for r in registrations %}
+
+                        <tr class="registration-row"
+                            data-status="{{ r.status|default:'Pending'|lower }}"
+                            data-payment="{% if r.payment_status|lower == 'success' %}paid{% elif r.payment_status|lower == 'failed' %}failed{% elif r.payment_status|lower == 'pending' %}pending{% else %}not paid{% endif %}">
+
+
+                            <!-- SL NO -->
+
+                            <td>{{ forloop.counter }}</td>
+
+
+                            <!-- STUDENT -->
+
+                            <td>
+                                <span class="student-name">
+                                    {{ r.full_name|default:"Student" }}
+                                </span>
+                            </td>
+
+
+                            <!-- COURSE -->
+
+                            <td>
+                                <span class="course-name">
+                                    {{ r.course.course_name|default:"N/A" }}
+                                </span>
+                            </td>
+
+
+                            <!-- PAYMENT -->
+
+                            <td>
+
+                                {% if r.payment_status|lower == 'success' %}
+
+                                    <span class="status status-accepted">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Paid
+                                    </span>
+
+                                {% elif r.payment_status|lower == 'failed' %}
+
+                                    <span class="status status-rejected">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                        Failed
+                                    </span>
+
+                                {% elif r.payment_status|lower == 'pending' %}
+
+                                    <span class="status status-pending">
+                                        <i class="fa-solid fa-clock"></i>
+                                        Pending
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-pending">
+                                        <i class="fa-solid fa-hourglass-half"></i>
+                                        Not Paid
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- REGISTRATION STATUS -->
+
+                            <td>
+
+                                {% if r.status|lower == 'accepted' %}
+
+                                    <span class="status status-accepted">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Accepted
+                                    </span>
+
+                                {% elif r.status|lower == 'rejected' %}
+
+                                    <span class="status status-rejected">
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                        Rejected
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-pending">
+                                        <i class="fa-solid fa-clock"></i>
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- COURSE PROGRESS -->
+
+                            <td>
+
+                                <div class="progress-info">
+
+                                    {% if r.total_lessons %}
+
+                                        {% widthratio r.completed_lessons|default:0 r.total_lessons 100 as progress %}
+
+                                        {% if r.completed_lessons >= r.total_lessons %}
+
+                                            <div class="progress-text">
+                                                {{ r.completed_lessons }}/{{ r.total_lessons }} (100%)
+                                            </div>
+
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width:100%;"></div>
+                                            </div>
+
+                                        {% else %}
+
+                                            <div class="progress-text">
+                                                {{ r.completed_lessons|default:0 }}/{{ r.total_lessons }} ({{ progress }}%)
+                                            </div>
+
+                                            <div class="progress-bar">
+                                                <div class="progress-fill" style="width:{{ progress }}%;"></div>
+                                            </div>
+
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <div class="progress-text">0/0 (0%)</div>
+
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width:0%;"></div>
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+
+                            <!-- COMPLETION DATE -->
+
+                            <td>
+
+                                {% if r.completed_at %}
+                                    {{ r.completed_at|date:"d M Y" }}
+                                {% else %}
+                                    <span style="color:#94a3b8;">
+                                        Not Completed
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- COURSE COMPLETION -->
+
+                            <td>
+
+                                {% if r.total_lessons and r.completed_lessons >= r.total_lessons %}
+
+                                    <span class="completion-message completed">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Completed
+                                    </span>
+
+                                {% elif r.completed_lessons and r.completed_lessons > 0 %}
+
+                                    <span class="completion-message in-progress">
+                                        <i class="fa-solid fa-spinner"></i>
+                                        Course In Progress
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="completion-message not-started">
+                                        <i class="fa-solid fa-hourglass-start"></i>
+                                        Not Started
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- ACTIONS -->
+
+                            <td>
+
+                                <div class="actions">
+
+                                    <!-- VIEW BUTTON -->
+
+                                    <a href="{% url 'registration_detail' r.id %}"
+                                       class="btn btn-view"
+                                       title="View Registration">
+
+                                        <i class="fa-solid fa-eye"></i>
+                                        View
+
+                                    </a>
+
+
+                                    <!-- ACCEPT AND REJECT -->
+
+                                    {% if r.status|lower == 'pending' %}
+
+                                        <!-- ACCEPT FORM -->
+
+                                        <form method="POST"
+                                              action="{% url 'update_registration_status' r.id 'Accepted' %}"
+                                              onsubmit="return confirm('Are you sure you want to accept this registration?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn btn-accept">
+                                                <i class="fa-solid fa-check"></i>
+                                                Accept
+                                            </button>
+
+                                        </form>
+
+
+                                        <!-- REJECT FORM -->
+
+                                        <form method="POST"
+                                              action="{% url 'update_registration_status' r.id 'Rejected' %}"
+                                              onsubmit="return confirm('Are you sure you want to reject this registration?');">
+
+                                            {% csrf_token %}
+
+                                            <button type="submit" class="btn btn-reject">
+                                                <i class="fa-solid fa-xmark"></i>
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    {% elif r.status|lower == 'accepted' %}
+
+                                        <span class="status status-accepted">
+                                            <i class="fa-solid fa-check-circle"></i>
+                                            Approved
+                                        </span>
+
+                                    {% elif r.status|lower == 'rejected' %}
+
+                                        <span class="status status-rejected">
+                                            <i class="fa-solid fa-times-circle"></i>
+                                            Rejected
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr id="emptyRegistrationRow">
+                            <td colspan="9" class="empty-row">
+                                <i class="fa-solid fa-folder-open"></i>
+                                No registrations found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+
+                        <!-- NO SEARCH RESULTS -->
+
+                        <tr id="noSearchResults" style="display:none;">
+                            <td colspan="9" class="empty-row">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                No matching registrations found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function applyFilters() {
+
+            const searchValue = document.getElementById("searchInput")
+                .value.toLowerCase().trim();
+
+            const statusValue = document.getElementById("statusFilter")
+                .value.toLowerCase();
+
+            const paymentValue = document.getElementById("paymentFilter")
+                .value.toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#registrationTable tbody tr.registration-row"
+            );
+
+            const noResults = document.getElementById("noSearchResults");
+
+            let visibleCount = 0;
+
+            rows.forEach(function(row) {
+
+                const rowText = row.innerText.toLowerCase();
+
+                const registrationStatus = row.dataset.status;
+                const paymentStatus = row.dataset.payment;
+
+                const matchesSearch = rowText.includes(searchValue);
+
+                const matchesStatus =
+                    statusValue === "all" ||
+                    registrationStatus === statusValue;
+
+                const matchesPayment =
+                    paymentValue === "all" ||
+                    paymentStatus === paymentValue;
+
+                if (matchesSearch && matchesStatus && matchesPayment) {
+
+                    row.style.display = "";
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+            if (noResults) {
+
+                noResults.style.display =
+                    rows.length > 0 && visibleCount === 0
+                    ? ""
+                    : "none";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

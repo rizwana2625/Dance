@@ -1,0 +1,2253 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --pink-dark: #e63b5c;
+            --pink-light: #ffe5eb;
+            --wine: #2d0a12;
+            --gold: #d4af37;
+            --bg: #fff5f7;
+            --white: #fff;
+            --text: #333;
+            --muted: #666;
+            --border: #f0e8dc;
+            --shadow: 0 10px 30px rgba(0,0,0,.08);
+            --header-height: 86px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(92%, 1280px);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background: rgba(255,245,247,.97);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+            z-index: 1000;
+            transition: .3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 5px 25px rgba(0,0,0,.13);
+        }
+
+        .nav-container {
+            width: min(94%,1400px);
+            height: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            min-width: 210px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo h1 {
+            color: var(--pink);
+            font-size: 31px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .logo span {
+            color: #555;
+            font-size: 12px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(12px,2vw,28px);
+        }
+
+        nav ul li a {
+            position: relative;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 8px 0;
+            transition: .25s ease;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--pink);
+            transition: .25s ease;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--pink);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 230px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            padding: 4px 12px;
+            background: #fff;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            padding: 9px 5px;
+            font-size: 12px;
+            background: transparent;
+        }
+
+        .search-box button {
+            border: none;
+            background: transparent;
+            color: var(--pink);
+            font-size: 17px;
+            padding: 5px;
+        }
+
+        .profile-btn,
+        .join-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: .25s ease;
+        }
+
+        .profile-btn {
+            background: #fff;
+            border: 1px solid #ddd;
+            color: var(--text);
+        }
+
+        .profile-btn i {
+            color: var(--pink);
+        }
+
+        .profile-btn:hover {
+            background: var(--pink);
+            color: #fff;
+            border-color: var(--pink);
+        }
+
+        .profile-btn:hover i {
+            color: #fff;
+        }
+
+        .join-btn {
+            background: var(--pink);
+            border: 1px solid var(--pink);
+            color: #fff;
+        }
+
+        .join-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+            margin-top: var(--header-height);
+            height: min(760px,calc(100vh - var(--header-height)));
+            min-height: 570px;
+            overflow: hidden;
+            background: #22080f;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .8s ease,visibility .8s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,rgba(22,3,9,.82),rgba(22,3,9,.48),rgba(22,3,9,.12));
+        }
+
+        .hero-content {
+            position: absolute;
+            z-index: 5;
+            left: max(5%,calc((100% - 1280px)/2));
+            top: 50%;
+            transform: translateY(-50%);
+            width: min(90%,650px);
+            color: #fff;
+        }
+
+        .hero-small {
+            color: #ffd5dd;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 {
+            margin: 16px 0;
+            font-family: "Cormorant Garamond",serif;
+            font-size: clamp(48px,6vw,78px);
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            color: #ff6b86;
+        }
+
+        .hero-content p {
+            max-width: 570px;
+            color: rgba(255,255,255,.92);
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero-btn,
+        .hero-outline-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 13px 27px;
+            border-radius: 28px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .hero-btn {
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .hero-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-3px);
+        }
+
+        .hero-outline-btn {
+            border: 1px solid rgba(255,255,255,.7);
+            background: rgba(255,255,255,.1);
+            color: #fff;
+        }
+
+        .hero-outline-btn:hover {
+            background: #fff;
+            color: var(--wine);
+            transform: translateY(-3px);
+        }
+
+        .slider-dots {
+            position: absolute;
+            z-index: 10;
+            bottom: 22px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .slider-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.55);
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .slider-dots span.active {
+            width: 27px;
+            border-radius: 10px;
+            background: var(--pink);
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 80px 0;
+            scroll-margin-top: var(--header-height);
+        }
+
+        .section-title {
+            color: var(--wine);
+            text-align: center;
+            font-family: "Cormorant Garamond",serif;
+            font-size: clamp(34px,4vw,46px);
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            max-width: 650px;
+            margin: 12px auto 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .title-line {
+            width: 75px;
+            height: 4px;
+            border-radius: 5px;
+            margin: 14px auto 40px;
+            background: var(--pink);
+        }
+
+        /* CLASSES */
+
+        #classes {
+            background: var(--bg);
+        }
+
+        .search-result-message {
+            text-align: center;
+            color: var(--pink-dark);
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: .3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+        .course-image {
+            height: 230px;
+            overflow: hidden;
+            background: #ffe5eb;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s ease;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.06);
+        }
+
+        .course-content {
+            padding: 22px;
+        }
+
+        .course-content h3 {
+            color: var(--pink-dark);
+            font-family: "Cormorant Garamond",serif;
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .course-description {
+            min-height: 45px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .course-info {
+            display: grid;
+            gap: 7px;
+            margin-bottom: 18px;
+        }
+
+        .course-info p {
+            color: #555;
+            font-size: 13px;
+        }
+
+        .course-info i {
+            width: 22px;
+            color: var(--pink);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 9px;
+        }
+
+        .btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 12px;
+            border-radius: 24px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .details-btn {
+            border: 2px solid var(--pink);
+            color: var(--pink);
+            background: #fff;
+        }
+
+        .details-btn:hover {
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .enroll-btn {
+            border: 2px solid var(--pink);
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .enroll-btn:hover {
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+        }
+
+        .empty-card {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-card i {
+            color: var(--pink);
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .empty-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .view-all-container {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .view-all-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 27px;
+            border-radius: 25px;
+            background: var(--pink);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .view-all-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        /* INSTRUCTORS */
+
+        #instructors {
+            background: #fff;
+        }
+
+        .instructors-grid {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 10px 5px 25px;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .instructors-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .instructor-card {
+            flex: 0 0 calc((100% - 50px)/3);
+            scroll-snap-align: start;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: .3s ease;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+        .instructor-image {
+            height: 300px;
+            background: linear-gradient(135deg,#ffe0e7,#fff5f7);
+            overflow: hidden;
+        }
+
+        .instructor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s ease;
+        }
+
+        .instructor-card:hover .instructor-image img {
+            transform: scale(1.06);
+        }
+
+        .instructor-content {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .instructor-content h3 {
+            color: var(--wine);
+            font-family: "Cormorant Garamond",serif;
+            font-size: 28px;
+        }
+
+        .specialization {
+            color: var(--pink);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .instructor-details {
+            display: grid;
+            gap: 5px;
+            margin: 12px 0 17px;
+        }
+
+        .instructor-details p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .instructor-details i {
+            color: var(--pink);
+            width: 18px;
+        }
+
+        .instructor-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 20px;
+            border: 2px solid var(--pink);
+            border-radius: 25px;
+            color: var(--pink);
+            font-size: 12px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .instructor-btn:hover {
+            background: var(--pink);
+            color: #fff;
+        }
+
+        .instructor-view-all {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* REVIEWS */
+
+        #reviews {
+            background: var(--bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            position: relative;
+            background: #fff;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: .3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 17px 35px rgba(0,0,0,.1);
+        }
+
+        .quote-icon {
+            color: var(--pink);
+            font-size: 28px;
+            opacity: .7;
+            margin-bottom: 10px;
+        }
+
+        .review-comment {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 75px;
+        }
+
+        .rating {
+            margin-top: 15px;
+            letter-spacing: 2px;
+        }
+
+        .rating .filled {
+            color: #ffc107;
+        }
+
+        .rating .empty {
+            color: #ddd;
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 17px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .review-user-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--pink-light);
+            color: var(--pink);
+            flex-shrink: 0;
+        }
+
+        .review-user h4 {
+            color: var(--wine);
+            font-size: 13px;
+        }
+
+        .review-user span {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .review-button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 35px;
+        }
+
+        .write-review-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 30px;
+            border-radius: 30px;
+            background: var(--pink);
+            color: #fff;
+            border: 2px solid var(--pink);
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(255,77,109,.2);
+            transition: .25s ease;
+        }
+
+        .write-review-btn:hover {
+            background: var(--pink-dark);
+            border-color: var(--pink-dark);
+            transform: translateY(-3px);
+        }
+
+        .review-note {
+            text-align: center;
+            margin-top: 12px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        /* CONTACT */
+
+        #contact {
+            background: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            padding: 35px;
+            border-radius: 20px;
+            background: var(--pink-dark);
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3,
+        .contact-form h3 {
+            font-family: "Cormorant Garamond",serif;
+            font-size: 34px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .contact-info>p {
+            color: rgba(255,255,255,.78);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,.1);
+            color: #ff9caf;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .contact-item p,
+        .contact-item a {
+            color: rgba(255,255,255,.82);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-form {
+            padding: 35px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form h3 {
+            color: var(--wine);
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #444;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #e5dfe0;
+            outline: none;
+            border-radius: 10px;
+            padding: 11px 13px;
+            background: #fff;
+            font-size: 13px;
+            transition: .25s ease;
+        }
+
+        .form-group textarea {
+            min-height: 135px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(255,77,109,.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            background: var(--pink);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .alert-success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--wine);
+            color: #fff;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 35px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .footer-logo {
+            color: var(--pink);
+            font-family: "Cormorant Garamond",serif;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .footer-about p {
+            max-width: 340px;
+            color: rgba(255,255,255,.62);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        .footer-column h4 {
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: rgba(255,255,255,.65);
+            font-size: 12px;
+            transition: .25s ease;
+        }
+
+        .footer-column a:hover {
+            color: #ff8da0;
+            padding-left: 3px;
+        }
+
+        .copyright {
+            text-align: center;
+            color: rgba(255,255,255,.48);
+            font-size: 11px;
+            padding-top: 20px;
+        }
+
+        /* TOAST */
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 3000;
+            min-width: 280px;
+            max-width: 90%;
+            padding: 13px 17px;
+            border-radius: 10px;
+            background: var(--wine);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: .3s ease;
+            font-size: 13px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid #28a745;
+        }
+
+        .toast.error {
+            border-left: 4px solid #dc3545;
+        }
+
+        /* BACK TO TOP */
+
+        #backToTop {
+            position: fixed;
+            right: 20px;
+            bottom: 75px;
+            z-index: 2000;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: var(--pink);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 8px 20px rgba(255,77,109,.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: .25s ease;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #backToTop:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width:1200px) {
+            .search-box {
+                width: 170px;
+            }
+
+            .logo {
+                min-width: 180px;
+            }
+
+            nav ul {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width:992px) {
+            :root {
+                --header-height: 76px;
+            }
+
+            .nav-container {
+                gap: 10px;
+            }
+
+            .logo {
+                min-width: 165px;
+            }
+
+            .logo h1 {
+                font-size: 27px;
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                font-size: 11px;
+            }
+
+            .search-box {
+                width: 135px;
+            }
+
+            .profile-btn span,
+            .join-btn span {
+                display: none;
+            }
+
+            .profile-btn,
+            .join-btn {
+                width: 39px;
+                height: 39px;
+                padding: 0;
+            }
+
+            .classes-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .instructor-card {
+                flex: 0 0 calc((100% - 25px)/2);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media (max-width:768px) {
+            .nav-container {
+                justify-content: space-between;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .logo {
+                min-width: auto;
+            }
+
+            .header-right {
+                margin-left: auto;
+            }
+
+            .search-box {
+                width: 180px;
+            }
+
+            .hero {
+                min-height: 600px;
+            }
+
+            .hero-content {
+                left: 6%;
+                width: 88%;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(45px,11vw,65px);
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .classes-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instructor-card {
+                flex: 0 0 80%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:600px) {
+            .search-box {
+                width: 140px;
+            }
+
+            .search-box input {
+                font-size: 11px;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-btn,
+            .hero-outline-btn {
+                width: 190px;
+            }
+
+            .course-image {
+                height: 220px;
+            }
+
+            .instructor-card {
+                flex: 0 0 90%;
+            }
+
+            .instructor-image {
+                height: 280px;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .write-review-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width:400px) {
+            .search-box {
+                width: 120px;
+            }
+
+            .logo h1 {
+                font-size: 23px;
+            }
+
+            .hero-content h1 {
+                font-size: 43px;
+            }
+
+            .hero-content p {
+                font-size: 13px;
+            }
+
+            .course-content h3 {
+                font-size: 27px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header id="mainHeader">
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                <h1>Rhythm</h1>
+                <span>Dance Academy</span>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#classes" class="nav-link">Classes</a></li>
+                    <li><a href="#instructors" class="nav-link">Instructors</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+
+                <!-- Search submits to the complete Classes page -->
+                <form action="{% url 'classes' %}" method="GET" class="search-box" id="courseSearchForm">
+                    <input
+                        type="search"
+                        name="q"
+                        id="searchInput"
+                        placeholder="Search classes..."
+                        autocomplete="off"
+                        value="{{ request.GET.q|default:'' }}"
+                        aria-label="Search dance classes">
+
+                    <button type="submit" id="searchBtn" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+
+                <a href="{% url 'profile' %}" class="profile-btn" title="Profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+
+                <a href="{% url 'logout_fun' %}" class="join-btn">
+                    <i class="fas fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-slide active">
+            <img src="{% static 'img/dance-class-website-template.png' %}" alt="Rhythm Dance Academy">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="hero-small">Welcome to Rhythm Dance Academy</div>
+
+                <h1>Dance with <span>Passion</span></h1>
+
+                <p>
+                    Discover the beauty of Indian classical dance and
+                    modern dance forms with experienced instructors
+                    at Rhythm Dance Academy.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#classes" class="hero-btn">
+                        <i class="fas fa-person-running"></i>
+                        Explore Classes
+                    </a>
+
+                    <a href="#contact" class="hero-outline-btn">
+                        <i class="fas fa-phone"></i>
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-dots">
+            <span class="active" data-slide="0"></span>
+        </div>
+
+    </section>
+
+    <!-- CLASSES -->
+
+    <section class="section" id="classes">
+        <div class="container">
+
+            <h2 class="section-title">Our Dance Classes</h2>
+
+            <p class="section-subtitle">
+                Choose a dance style and begin your journey today.
+            </p>
+
+            <div class="title-line"></div>
+
+            <div id="searchResultMessage" class="search-result-message"></div>
+
+            <div class="classes-grid" id="courseGrid">
+
+                {% for course in courses %}
+
+                <div class="course-card"
+                     data-search="{{ course.course_name }} {{ course.description|default:'' }} {{ course.duration }} {{ course.fee }}">
+
+                    <div class="course-image">
+                        {% if course.image %}
+                            <img src="{{ course.image.url }}" alt="{{ course.course_name }}">
+                        {% else %}
+                            <img src="{% static 'img/default-course.jpg' %}" alt="{{ course.course_name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="course-content">
+
+                        <h3>{{ course.course_name }}</h3>
+
+                        <p class="course-description">
+                            {% if course.description %}
+                                {{ course.description|truncatewords:18 }}
+                            {% else %}
+                                Learn professional dance techniques,
+                                rhythm and performance skills.
+                            {% endif %}
+                        </p>
+
+                        <div class="course-info">
+                            <p>
+                                <i class="fas fa-clock"></i>
+                                Duration: {{ course.duration }}
+                            </p>
+
+                            {% if course.fee %}
+                            <p>
+                                <i class="fas fa-indian-rupee-sign"></i>
+                                Fee: ₹{{ course.fee }}
+                            </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="button-group">
+
+                            <a href="{% url 'course_details' course.id %}" class="btn details-btn">
+                                <i class="fas fa-circle-info"></i>
+                                Details
+                            </a>
+
+                            <a href="{% url 'registration_classes' %}?course_id={{ course.id }}" class="btn enroll-btn">
+                                <i class="fas fa-user-plus"></i>
+                                Enroll
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                {% empty %}
+
+                <div class="empty-card">
+                    <i class="fas fa-person-running"></i>
+                    <h3>No Classes Available</h3>
+                    <p>Dance classes will be added soon.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="view-all-container">
+                <a href="{% url 'course' %}" class="view-all-btn">
+                    View All Classes
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- INSTRUCTORS -->
+
+    <section class="section" id="instructors">
+        <div class="container">
+
+            <h2 class="section-title">Meet Our Instructors</h2>
+
+            <p class="section-subtitle">
+                Learn from passionate and experienced dance professionals.
+            </p>
+
+            <div class="title-line"></div>
+
+            <div class="instructors-grid" id="instructorSlider">
+
+                {% for trainer in trainers %}
+
+                <div class="instructor-card">
+
+                    <div class="instructor-image">
+                        {% if trainer.image %}
+                            <img src="{{ trainer.image.url }}" alt="{{ trainer.name }}">
+                        {% else %}
+                            <img src="{% static 'img/default-instructor.jpg' %}" alt="Dance Instructor">
+                        {% endif %}
+                    </div>
+
+                    <div class="instructor-content">
+
+                        <h3>{{ trainer.name }}</h3>
+
+                        <p class="specialization">
+                            {{ trainer.specialization }}
+                        </p>
+
+                        <div class="instructor-details">
+
+                            {% if trainer.email %}
+                            <p>
+                                <i class="fas fa-envelope"></i>
+                                {{ trainer.email }}
+                            </p>
+                            {% endif %}
+
+                            {% if trainer.phone %}
+                            <p>
+                                <i class="fas fa-phone"></i>
+                                {{ trainer.phone }}
+                            </p>
+                            {% endif %}
+
+                        </div>
+
+                        <a href="{% url 'instructor_detail' trainer.id %}" class="instructor-btn">
+                            View Profile
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                {% empty %}
+
+                <div class="empty-card">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3>No Instructors Available</h3>
+                    <p>Instructor details will be added soon.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="view-all-container">
+                <a href="{% url 'course' %}" class="view-all-btn">
+                    View All Classes
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+
+
+{% load static %}
+
+
+<section class="section" id="reviews">
+    <div class="container">
+
+        <h2 class="section-title">Student Reviews</h2>
+
+        <p class="section-subtitle">
+            See what our students say about their dance journey.
+        </p>
+
+        <div class="title-line"></div>
+
+        <div class="reviews-grid">
+
+            <!-- DATABASE REVIEWS -->
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+
+                <p class="review-comment">
+                    "{{ review.comment }}"
+                </p>
+
+                <div class="rating">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            <i class="fas fa-star filled"></i>
+                        {% else %}
+                            <i class="far fa-star empty"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <div class="review-user">
+
+                    <div class="review-user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4>{{ review.user.full_name }}</h4>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- DEMO REVIEW 1 -->
+
+            <div class="review-card">
+
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+
+                <p class="review-comment">
+                    "Rhythm Dance Academy has helped me improve
+                    my dancing skills and confidence. The instructors
+                    are very supportive and friendly. I love learning here!"
+                </p>
+
+                <div class="rating">
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                </div>
+
+                <div class="review-user">
+
+                    <div class="review-user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4>Anashwara Menon</h4>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEMO REVIEW 2 -->
+
+            <div class="review-card">
+
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+
+                <p class="review-comment">
+                    "The classes are amazing! I enjoy every session,
+                    and the trainers make learning dance fun and easy."
+                </p>
+
+                <div class="rating">
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                    <i class="fas fa-star filled"></i>
+                </div>
+
+                <div class="review-user">
+
+                    <div class="review-user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h4>Ananya Krishna</h4>
+                        <span>Student</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WRITE REVIEW BUTTON -->
+
+        <div class="review-button-container">
+
+            <a href="{% url 'add_review' %}" class="write-review-btn">
+                <i class="fas fa-pen-to-square"></i>
+                Write a Review
+            </a>
+
+        </div>
+
+        <p class="review-note">
+            Share your experience with Rhythm Dance Academy.
+        </p>
+
+    </div>
+</section>
+
+
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+        <div class="container">
+
+            <h2 class="section-title">Contact Us</h2>
+
+            <p class="section-subtitle">
+                Have a question? We would love to hear from you.
+            </p>
+
+            <div class="title-line"></div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+
+                    <h3>Let's Connect</h3>
+
+                    <p>
+                        Contact Rhythm Dance Academy to know more about our
+                        classes, schedules, instructors and enrollment process.
+                    </p>
+
+                    <div class="contact-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Kerala, India</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <a href="tel:+919876543210">+91 98765 43210</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <a href="mailto:info@rhythmdanceacademy.com">
+                                info@rhythmdanceacademy.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Monday - Saturday</p>
+                            <p>9:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="contact-form">
+
+                    <h3>Send Us a Message</h3>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'contact_admin' %}" id="contactForm">
+                        {% csrf_token %}
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Enter your name"
+                                    value="{{ name|default:'' }}"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email"
+                                    value="{{ email|default:'' }}"
+                                    required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact_no">Phone Number</label>
+                            <input
+                                type="tel"
+                                id="contact_no"
+                                name="contact_no"
+                                placeholder="Enter your phone number"
+                                value="{{ contact_no|default:'' }}"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Write your message..."
+                                required>{{ message|default:'' }}</textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-about">
+                    <div class="footer-logo">Rhythm</div>
+                    <p>
+                        Rhythm Dance Academy is dedicated to providing
+                        quality dance education while preserving tradition
+                        and encouraging creativity.
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#classes">Classes</a></li>
+                        <li><a href="#instructors">Instructors</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Academy</h4>
+                    <ul>
+                        <li><a href="{% url 'classes' %}">Dance Classes</a></li>
+                        <li><a href="{% url 'instructor_list' %}">Our Instructors</a></li>
+                        <li><a href="{% url 'registration_classes' %}">Join Now</a></li>
+                        <li><a href="{% url 'add_review' %}">Write a Review</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="{% url 'profile' %}">My Profile</a></li>
+                        <li><a href="{% url 'login_fun' %}">Login</a></li>
+                        <li><a href="{% url 'registration_classes' %}">Register</a></li>
+                        <li><a href="{% url 'logout_fun' %}">Logout</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Rhythm Dance Academy. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+
+    <div id="toast" class="toast"></div>
+
+    <!-- BACK TO TOP -->
+
+    <button id="backToTop" type="button" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* HEADER SCROLL */
+
+            const header = document.getElementById("mainHeader");
+
+            function handleHeader() {
+                if (window.scrollY > 30) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            }
+
+            window.addEventListener("scroll", handleHeader);
+            handleHeader();
+
+
+            /* TOAST */
+
+            const toast = document.getElementById("toast");
+            let toastTimer;
+
+            function showToast(message, type = "success") {
+                clearTimeout(toastTimer);
+
+                toast.textContent = message;
+                toast.className = "toast show " + type;
+
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 3500);
+            }
+
+
+            /* HERO SLIDER */
+
+            const slides = document.querySelectorAll(".hero-slide");
+            const dots = document.querySelectorAll(".slider-dots span");
+
+            let currentSlide = 0;
+            let sliderTimer;
+
+            function showSlide(index) {
+                if (!slides.length) {
+                    return;
+                }
+
+                currentSlide = (index + slides.length) % slides.length;
+
+                slides.forEach(function (slide, i) {
+                    slide.classList.toggle("active", i === currentSlide);
+                });
+
+                dots.forEach(function (dot, i) {
+                    dot.classList.toggle("active", i === currentSlide);
+                });
+            }
+
+            function startSlider() {
+                clearInterval(sliderTimer);
+
+                if (slides.length > 1) {
+                    sliderTimer = setInterval(function () {
+                        showSlide(currentSlide + 1);
+                    }, 5000);
+                }
+            }
+
+            dots.forEach(function (dot) {
+                dot.addEventListener("click", function () {
+                    const index = parseInt(dot.dataset.slide, 10);
+                    showSlide(index);
+                    startSlider();
+                });
+            });
+
+            showSlide(0);
+            startSlider();
+
+
+            /* COURSE LIVE SEARCH */
+
+            const searchInput = document.getElementById("searchInput");
+            const courseCards = document.querySelectorAll(".course-card");
+            const searchMessage = document.getElementById("searchResultMessage");
+
+            function searchCourses() {
+                if (!searchInput) {
+                    return;
+                }
+
+                const searchText = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                courseCards.forEach(function (card) {
+
+                    // Read course name, description, duration and fee.
+                    const searchableText = (card.dataset.search || "").toLowerCase();
+
+                    const isMatch = searchableText.includes(searchText);
+
+                    if (isMatch) {
+                        card.style.display = "";
+                        visibleCount++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                if (searchMessage) {
+
+                    if (searchText !== "") {
+                        searchMessage.style.display = "block";
+
+                        if (visibleCount > 0) {
+                            searchMessage.textContent =
+                                visibleCount + " class" +
+                                (visibleCount === 1 ? "" : "es") +
+                                " found";
+                        } else {
+                            searchMessage.textContent =
+                                "No matching classes found.";
+                        }
+
+                    } else {
+                        searchMessage.style.display = "none";
+                    }
+                }
+            }
+
+            if (searchInput) {
+
+                // Filter the courses displayed on this page while typing.
+                searchInput.addEventListener("input", searchCourses);
+
+                // Do not prevent Enter or form submission.
+                // Submitting the form opens the complete Classes page.
+            }
+
+
+            /* INSTRUCTOR AUTO SCROLL */
+
+            const instructorSlider = document.getElementById("instructorSlider");
+            let instructorInterval;
+
+            function startInstructorScroll() {
+                clearInterval(instructorInterval);
+
+                if (
+                    !instructorSlider ||
+                    window.innerWidth <= 768 ||
+                    instructorSlider.scrollWidth <= instructorSlider.clientWidth
+                ) {
+                    return;
+                }
+
+                instructorInterval = setInterval(function () {
+
+                    const atEnd =
+                        instructorSlider.scrollLeft +
+                        instructorSlider.clientWidth >=
+                        instructorSlider.scrollWidth - 5;
+
+                    if (atEnd) {
+                        instructorSlider.scrollTo({
+                            left: 0,
+                            behavior: "smooth"
+                        });
+                    } else {
+                        instructorSlider.scrollBy({
+                            left: 320,
+                            behavior: "smooth"
+                        });
+                    }
+
+                }, 4000);
+            }
+
+            startInstructorScroll();
+
+            window.addEventListener("resize", startInstructorScroll);
+
+
+            /* ACTIVE NAVIGATION */
+
+            const navLinks = document.querySelectorAll(".nav-link");
+            const sections = document.querySelectorAll("section[id]");
+
+            function updateActiveNav() {
+
+                const scrollPosition = window.scrollY + 130;
+
+                sections.forEach(function (section) {
+
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute("id");
+
+                    if (
+                        scrollPosition >= top &&
+                        scrollPosition < top + height
+                    ) {
+                        navLinks.forEach(function (link) {
+                            link.classList.remove("active");
+
+                            if (link.getAttribute("href") === "#" + id) {
+                                link.classList.add("active");
+                            }
+                        });
+                    }
+                });
+            }
+
+            navLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    navLinks.forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+
+                    link.classList.add("active");
+                });
+            });
+
+            window.addEventListener("scroll", updateActiveNav);
+            updateActiveNav();
+
+
+            /* CONTACT FORM */
+
+            const contactForm = document.getElementById("contactForm");
+            const submitBtn = document.getElementById("submitBtn");
+
+            if (contactForm) {
+                contactForm.addEventListener("submit", function () {
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+
+                        submitBtn.innerHTML =
+                            '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                    }
+
+                });
+            }
+
+
+            /* BACK TO TOP */
+
+            const backToTop = document.getElementById("backToTop");
+
+            function handleBackToTop() {
+                if (!backToTop) {
+                    return;
+                }
+
+                if (window.scrollY > 500) {
+                    backToTop.classList.add("show");
+                } else {
+                    backToTop.classList.remove("show");
+                }
+            }
+
+            window.addEventListener("scroll", handleBackToTop);
+            handleBackToTop();
+
+            if (backToTop) {
+                backToTop.addEventListener("click", function () {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                });
+            }
+
+
+            /* WELCOME MESSAGE */
+
+            const welcomeShown = sessionStorage.getItem("rhythmWelcomeShown");
+
+            if (!welcomeShown) {
+
+                setTimeout(function () {
+                    showToast("Welcome to Rhythm Dance Academy!", "success");
+
+                    sessionStorage.setItem("rhythmWelcomeShown", "true");
+                }, 1200);
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

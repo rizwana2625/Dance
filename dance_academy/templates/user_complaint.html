@@ -1,0 +1,575 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Complaint | Rhythm Dance Academy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f3f6fb;
+            color: #111827;
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #e9365b;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #c92148;
+        }
+
+        /* PAGE HEADER */
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title i {
+            display: block;
+            font-size: 40px;
+            color: #e9365b;
+            margin-bottom: 12px;
+        }
+
+        .page-title h1 {
+            font-size: 29px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* COMPLAINT FORM CARD */
+
+        .complaint-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #edf0f5;
+            margin-bottom: 35px;
+        }
+
+        .complaint-card h2 {
+            font-size: 20px;
+            color: #111827;
+            margin-bottom: 22px;
+        }
+
+        .complaint-card h2 i {
+            color: #e9365b;
+            margin-right: 8px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dbe2ec;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #334155;
+            background: #fafbfc;
+            outline: none;
+            resize: vertical;
+            min-height: 150px;
+            transition: 0.3s;
+        }
+
+        textarea:focus {
+            border-color: #e9365b;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(233, 54, 91, 0.08);
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn {
+            display: inline-block;
+            background: #e9365b;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn i {
+            margin-right: 7px;
+        }
+
+        .submit-btn:hover {
+            background: #c92148;
+            transform: translateY(-2px);
+        }
+
+        /* DJANGO MESSAGES */
+
+        .message {
+            padding: 13px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .message.error {
+            background: #ffe5eb;
+            color: #bd2345;
+        }
+
+        /* HISTORY HEADER */
+
+        .history-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 22px;
+        }
+
+        .history-title i {
+            color: #e9365b;
+            margin-right: 8px;
+        }
+
+        /* HISTORY CARD */
+
+        .history-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #edf0f5;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .history-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        /* COMPLAINT ID */
+
+        .complaint-id {
+            color: #e9365b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* DESCRIPTION */
+
+        .complaint-message {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.8;
+            margin: 13px 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* DATE */
+
+        .date {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status.Pending {
+            background: #fff3d6;
+            color: #946200;
+        }
+
+        .status.In-Progress {
+            background: #e0edff;
+            color: #245e9a;
+        }
+
+        .status.Replied {
+            background: #eee8ff;
+            color: #6941a5;
+        }
+
+        .status.Resolved {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* ADMIN REPLY */
+
+        .reply {
+            background: #f0fdf4;
+            padding: 15px;
+            border-left: 4px solid #22a05a;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .reply h4 {
+            color: #168348;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .reply h4 i {
+            margin-right: 6px;
+        }
+
+        .reply p {
+            color: #285d3a;
+            font-size: 13px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .reply small {
+            display: block;
+            margin-top: 10px;
+            color: #65836d;
+            font-size: 11px;
+        }
+
+        /* EMPTY HISTORY */
+
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 13px;
+            border: 1px solid #edf0f5;
+            color: #64748b;
+        }
+
+        .empty i {
+            font-size: 38px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .empty p {
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .complaint-card {
+                padding: 20px;
+            }
+
+            .page-title h1 {
+                font-size: 23px;
+            }
+
+            .history-card {
+                padding: 18px;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- BACK TO HOME -->
+
+    <a href="{% url 'home1' %}" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="page-title">
+
+        <i class="fa-solid fa-headset"></i>
+
+        <h1>User Complaint Box</h1>
+
+        <p>We are here to listen and help you.</p>
+
+    </div>
+
+
+    <!-- COMPLAINT FORM -->
+
+    <div class="complaint-card">
+
+        <h2>
+            <i class="fa-solid fa-pen-to-square"></i>
+            Submit Your Complaint
+        </h2>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="description">
+                    Complaint Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Please explain your complaint in detail..."
+                    required
+                    minlength="5"
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Complaint
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- COMPLAINT HISTORY -->
+
+    <h2 class="history-title">
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+
+        My Complaint History
+
+    </h2>
+
+
+    {% for complaint in complaints %}
+
+
+        <div class="history-card">
+
+
+            <!-- HISTORY HEADER -->
+
+            <div class="history-top">
+
+                <div>
+
+                    <h3>
+                        Complaint #{{ complaint.id }}
+                    </h3>
+
+                    <span class="date">
+
+                        Submitted:
+
+                        {{ complaint.created_at|date:"d M Y, h:i A" }}
+
+                    </span>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <span class="status {{ complaint.status|cut:' ' }}">
+
+                    {{ complaint.status }}
+
+                </span>
+
+            </div>
+
+
+            <!-- COMPLAINT DESCRIPTION -->
+
+            <p class="complaint-message">
+
+                {{ complaint.description }}
+
+            </p>
+
+
+            <!-- ADMIN REPLY -->
+
+            {% if complaint.admin_reply %}
+
+                <div class="reply">
+
+                    <h4>
+
+                        <i class="fa-solid fa-reply"></i>
+
+                        Admin Reply
+
+                    </h4>
+
+                    <p>
+
+                        {{ complaint.admin_reply }}
+
+                    </p>
+
+                    {% if complaint.replied_at %}
+
+                        <small>
+
+                            Replied on:
+
+                            {{ complaint.replied_at|date:"d M Y, h:i A" }}
+
+                        </small>
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <small class="date">
+
+                    <i class="fa-solid fa-hourglass-half"></i>
+
+                    Waiting for admin response
+
+                </small>
+
+            {% endif %}
+
+
+        </div>
+
+
+    {% empty %}
+
+
+        <div class="empty">
+
+            <i class="fa-solid fa-inbox"></i>
+
+            <p>You have not submitted any complaints yet.</p>
+
+        </div>
+
+
+    {% endfor %}
+
+
+</div>
+
+</body>
+</html>

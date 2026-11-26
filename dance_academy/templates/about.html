@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Rhythm Dance Academy</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ==================================================
+           ABOUT PAGE
+        ================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .about-page {
+            min-height: 100vh;
+            padding: 80px 20px;
+            background: #ffffff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .about-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* ==================================================
+           ABOUT HEADER
+        ================================================== */
+        .about-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .about-header h1 {
+            margin-bottom: 10px;
+            color: #c92d4e;
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .about-header p {
+            max-width: 700px;
+            margin: auto;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .title-line {
+            width: 70px;
+            height: 4px;
+            margin: 15px auto 20px;
+            background: #e63b5c;
+            border-radius: 10px;
+        }
+
+        /* ==================================================
+           INTRO SECTION
+        ================================================== */
+        .about-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        /* Image */
+        .about-image {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 22px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Content */
+        .about-content h2 {
+            margin-bottom: 15px;
+            color: #c92d4e;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* ==================================================
+           HIGHLIGHTS
+        ================================================== */
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            background: #fff1f3;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .highlight i {
+            color: #e63b5c;
+            font-size: 16px;
+        }
+
+        /* ==================================================
+           MISSION & VISION
+        ================================================== */
+        .mission-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 70px;
+        }
+
+        .mission-card {
+            padding: 35px 30px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-6px);
+            border-color: #e63b5c;
+            box-shadow: 0 15px 35px rgba(201, 45, 78, 0.10);
+        }
+
+        .mission-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #fff1f3;
+            color: #e63b5c;
+            font-size: 25px;
+        }
+
+        .mission-card h3 {
+            margin-bottom: 12px;
+            color: #c92d4e;
+            font-size: 22px;
+        }
+
+        .mission-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ==================================================
+           WHY CHOOSE US
+        ================================================== */
+        .why-section {
+            margin-bottom: 70px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            color: #c92d4e;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .why-card {
+            padding: 30px 25px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: #e63b5c;
+            box-shadow: 0 12px 30px rgba(201, 45, 78, 0.10);
+        }
+
+        .why-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            background: #fff1f3;
+            color: #e63b5c;
+            border-radius: 50%;
+            font-size: 22px;
+        }
+
+        .why-card h3 {
+            margin-bottom: 10px;
+            color: #1e293b;
+            font-size: 18px;
+        }
+
+        .why-card p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ==================================================
+           DANCE STYLES
+        ================================================== */
+        .styles-section {
+            margin-bottom: 70px;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .style-card {
+            padding: 22px 15px;
+            background: #fff1f3;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            text-align: center;
+            color: #c92d4e;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .style-card i {
+            display: block;
+            margin-bottom: 10px;
+            color: #e63b5c;
+            font-size: 25px;
+        }
+
+        .style-card:hover {
+            background: #e63b5c;
+            color: #ffffff;
+            transform: translateY(-4px);
+        }
+
+        .style-card:hover i {
+            color: #ffffff;
+        }
+
+        /* ==================================================
+           CTA
+        ================================================== */
+        .about-cta {
+            padding: 45px 25px;
+            background: #fff1f3;
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            text-align: center;
+        }
+
+        .about-cta h2 {
+            margin-bottom: 10px;
+            color: #c92d4e;
+            font-size: 28px;
+        }
+
+        .about-cta p {
+            max-width: 650px;
+            margin: 0 auto 22px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .join-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            background: #e63b5c;
+            color: #ffffff;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .join-btn:hover {
+            background: #c92d4e;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 16px rgba(201, 45, 78, 0.25);
+        }
+
+        /* ==================================================
+           BACK HOME
+        ================================================== */
+        .back-home {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e63b5c;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .back-home a:hover {
+            color: #c92d4e;
+        }
+
+        .back-home i {
+            transition: transform 0.25s ease;
+        }
+
+        .back-home a:hover i {
+            transform: translateX(-4px);
+        }
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+        @media (max-width: 900px) {
+            .about-intro {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 350px;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .styles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .about-page {
+                padding: 55px 15px;
+            }
+
+            .about-header h1 {
+                font-size: 30px;
+            }
+
+            .about-content h2 {
+                font-size: 25px;
+            }
+
+            .about-image {
+                height: 280px;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-section {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .styles-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-cta h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .styles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================================================
+         ABOUT PAGE
+    ================================================== -->
+    <section class="about-page">
+
+        <div class="about-container">
+
+            <!-- PAGE HEADER -->
+            <div class="about-header">
+
+                <h1>About Rhythm Dance Academy</h1>
+
+                <div class="title-line"></div>
+
+                <p>
+                    Where passion meets rhythm, tradition meets creativity,
+                    and every dancer gets the opportunity to shine.
+                </p>
+
+            </div>
+
+            <!-- INTRODUCTION -->
+            <div class="about-intro">
+
+                <div class="about-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=800&h=600&fit=crop"
+                        alt="Dancers performing"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="about-content">
+
+                    <h2>Welcome to Rhythm Dance Academy</h2>
+
+                    <p>
+                        Rhythm Dance Academy is a welcoming place for
+                        anyone who loves dance and wants to learn,
+                        improve, and express themselves through movement.
+                    </p>
+
+                    <p>
+                        We provide structured dance training for
+                        beginners as well as students who want to
+                        develop their skills further. Our classes focus
+                        on technique, rhythm, confidence, creativity,
+                        and the joy of dancing.
+                    </p>
+
+                    <p>
+                        Our goal is to create a positive and encouraging
+                        environment where every student can learn at
+                        their own pace and discover their unique style.
+                    </p>
+
+                    <!-- HIGHLIGHTS -->
+                    <div class="about-highlights">
+
+                        <div class="highlight">
+                            <i class="fas fa-check-circle"></i>
+                            Experienced Instructors
+                        </div>
+
+                        <div class="highlight">
+                            <i class="fas fa-check-circle"></i>
+                            Beginner Friendly
+                        </div>
+
+                        <div class="highlight">
+                            <i class="fas fa-check-circle"></i>
+                            Structured Training
+                        </div>
+
+                        <div class="highlight">
+                            <i class="fas fa-check-circle"></i>
+                            Supportive Environment
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MISSION & VISION -->
+            <div class="mission-section">
+
+                <div class="mission-card">
+
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        Our mission is to provide quality dance education
+                        in a friendly and inspiring environment while
+                        helping students develop discipline, confidence,
+                        creativity, and a genuine love for dance.
+                    </p>
+
+                </div>
+
+                <div class="mission-card">
+
+                    <div class="mission-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        Our vision is to build a vibrant dance community
+                        where students can explore different dance forms,
+                        celebrate creativity, preserve tradition, and
+                        grow into confident performers.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- WHY CHOOSE US -->
+            <div class="why-section">
+
+                <div class="section-heading">
+
+                    <h2>Why Choose Us?</h2>
+
+                    <div class="title-line"></div>
+
+                    <p>
+                        We believe every student has their own rhythm.
+                    </p>
+
+                </div>
+
+                <div class="why-grid">
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+
+                        <h3>Expert Guidance</h3>
+
+                        <p>
+                            Learn from supportive instructors who guide
+                            students through every step of their dance journey.
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+
+                        <h3>Passion for Dance</h3>
+
+                        <p>
+                            We encourage students to enjoy dance,
+                            express themselves, and develop their creativity.
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+
+                        <h3>Friendly Community</h3>
+
+                        <p>
+                            Become part of a positive community where
+                            students learn, practice, and grow together.
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+
+                        <h3>Skill Development</h3>
+
+                        <p>
+                            Improve your technique, coordination,
+                            rhythm, flexibility, and performance skills.
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+
+                        <h3>For All Ages</h3>
+
+                        <p>
+                            Our training environment welcomes children,
+                            teenagers, and adults with different skill levels.
+                        </p>
+
+                    </div>
+
+                    <div class="why-card">
+
+                        <div class="why-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+
+                        <h3>Explore Dance Forms</h3>
+
+                        <p>
+                            Discover different styles and find the form
+                            of dance that connects with you.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DANCE STYLES -->
+            <div class="styles-section">
+
+                <div class="section-heading">
+
+                    <h2>Explore Our Dance Styles</h2>
+
+                    <div class="title-line"></div>
+
+                    <p>
+                        Discover the rhythm that inspires you.
+                    </p>
+
+                </div>
+
+                <div class="styles-grid">
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Bharatanatyam
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Kathak
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Hip Hop
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Contemporary
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Ballet
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Jazz
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Salsa
+
+                    </div>
+
+                    <div class="style-card">
+
+                        <i class="fas fa-music"></i>
+
+                        Zumba
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CTA -->
+            <div class="about-cta">
+
+                <h2>Find Your Rhythm With Us</h2>
+
+                <p>
+                    Whether you are taking your first dance step or
+                    looking to improve your existing skills, Rhythm Dance
+                    Academy is ready to welcome you.
+                </p>
+
+                <a href="/registration/" class="join-btn">
+
+                    <i class="fas fa-user-plus"></i>
+
+                    Join Now
+
+                </a>
+
+            </div>
+
+            <!-- BACK TO HOME -->
+            <div class="back-home">
+
+                <a href="/">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to Home
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

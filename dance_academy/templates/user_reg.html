@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Register | JustDance</title>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 1.5rem;
+            line-height: 1.4;
+        }
+
+        /* ================= REGISTER CARD ================= */
+
+        .register-card {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.05),
+                0 1px 2px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.2s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .register-card:hover {
+            box-shadow:
+                0 16px 32px -12px rgba(201, 45, 78, 0.15),
+                0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        /* ================= HEADING ================= */
+
+        h2 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #c92d4e;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .subhead {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 1.8rem;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        /* ================= INPUT FIELDS ================= */
+
+        .input-field {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .input-field i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e63b5c;
+            font-size: 1rem;
+            transition: color 0.2s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 16px 13px 44px;
+            border: 1px solid #e2e8f0;
+            border-radius: 44px;
+            font-size: 0.9rem;
+            font-weight: 450;
+            background: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            transition: all 0.2s ease;
+            color: #1e293b;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .input-field select {
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        select option[value=""] {
+            color: #94a3b8;
+        }
+
+        select option:not([value=""]) {
+            color: #1e293b;
+        }
+
+        select:not(:focus):not(:valid) {
+            color: #94a3b8;
+        }
+
+        select:focus,
+        select:valid {
+            color: #1e293b;
+        }
+
+        /* ================= SELECT ARROW ================= */
+
+        .input-field::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e63b5c;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ================= FOCUS ================= */
+
+        input:focus,
+        select:focus {
+            border-color: #e63b5c;
+            box-shadow: 0 0 0 3px rgba(230, 59, 92, 0.15);
+            background: #ffffff;
+        }
+
+        input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        /* ================= REGISTER BUTTON ================= */
+
+        .btn-register {
+            width: 100%;
+            padding: 13px 14px;
+            border: none;
+            border-radius: 44px;
+            background: #e63b5c;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 10px rgba(230, 59, 92, 0.20);
+        }
+
+        .btn-register i {
+            font-size: 1rem;
+        }
+
+        .btn-register:hover {
+            background: #c92d4e;
+            box-shadow: 0 6px 14px rgba(201, 45, 78, 0.25);
+        }
+
+        .btn-register:active {
+            transform: scale(0.98);
+        }
+
+        /* ================= BACK TO HOME ================= */
+
+        .back-home {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .back-home a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            color: #e63b5c;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .back-home a:hover {
+            color: #c92d4e;
+            transform: translateX(-3px);
+        }
+
+        .back-home i {
+            font-size: 0.75rem;
+        }
+
+        /* ================= MESSAGE AREA ================= */
+
+        .message-area {
+            text-align: center;
+            margin-top: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding: 10px 14px;
+            border-radius: 48px;
+            font-size: 0.8rem;
+            font-weight: 450;
+            background: #f8fafc;
+            transition: all 0.2s;
+            display: none;
+        }
+
+        .msg-success {
+            color: #1f7840;
+            background: #eef6f0;
+            border-left: 3px solid #2b7e3e;
+            display: block;
+        }
+
+        .msg-error {
+            color: #c92d4e;
+            background: #fff1f3;
+            border-left: 3px solid #e63b5c;
+            display: block;
+        }
+
+        .msg-info {
+            color: #c92d4e;
+            background: #fff1f3;
+            border-left: 3px solid #e63b5c;
+            display: block;
+        }
+
+        /* ================= INLINE HINT ================= */
+
+        .inline-hint {
+            font-size: 0.7rem;
+            margin-top: 5px;
+            margin-left: 16px;
+            color: #c92d4e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 450;
+        }
+
+        /* ================= HORIZONTAL LINE ================= */
+
+        hr {
+            margin: 1.2rem 0 0.6rem;
+            border: none;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* ================= LOGIN REDIRECT ================= */
+
+        .login-redirect {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .login-redirect a {
+            color: #e63b5c;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .login-redirect a:hover {
+            color: #c92d4e;
+            border-bottom-color: #e63b5c;
+        }
+
+        /* ================= NOTE ================= */
+
+        .note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 12px;
+            color: #94a3b8;
+        }
+
+        .note i {
+            color: #e63b5c;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 1rem;
+            }
+
+            .register-card {
+                padding: 1.6rem;
+                border-radius: 22px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .subhead {
+                margin-bottom: 1.5rem;
+            }
+
+            input,
+            select {
+                padding: 12px 14px 12px 42px;
+            }
+
+            .input-field i {
+                left: 14px;
+            }
+
+            .input-field::after {
+                right: 16px;
+            }
+        }
+
+        /* ================= ACCESSIBILITY ================= */
+
+        input:focus-visible,
+        select:focus-visible,
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #e63b5c;
+            outline-offset: 2px;
+        }
+
+        /* ================= ICON HOVER ================= */
+
+        .input-field:hover i {
+            color: #c92d4e;
+        }
+
+        /* ================= PASSWORD STRENGTH ================= */
+
+        .password-strength {
+            margin-top: 6px;
+            margin-left: 16px;
+            display: flex;
+            gap: 4px;
+            height: 3px;
+        }
+
+        .password-strength .bar {
+            flex: 1;
+            height: 100%;
+            background: #e2e8f0;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .password-strength .bar.active.weak {
+            background: #c92d4e;
+        }
+
+        .password-strength .bar.active.medium {
+            background: #e63b5c;
+        }
+
+        .password-strength .bar.active.strong {
+            background: #e63b5c;
+        }
+
+        .password-strength-text {
+            font-size: 0.65rem;
+            margin-left: 16px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <div class="register-card">
+
+        <h2>Create account</h2>
+        <div class="subhead">Join with simplicity</div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+        {% for message in messages %}
+        <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="">
+
+            {% csrf_token %}
+
+            <div class="input-field">
+                <i class="fas fa-user"></i>
+                <input type="text" name="fullName" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-field">
+                <i class="fas fa-user-tag"></i>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+
+            <div class="input-field">
+                <i class="fas fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-field">
+                <i class="fas fa-phone"></i>
+                <input type="text" name="phone" placeholder="Phone Number" required>
+            </div>
+
+            <div class="input-field">
+                <i class="fas fa-map-marker-alt"></i>
+                <input type="text" name="address" placeholder="Address" required>
+            </div>
+
+            <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn-register">
+                <i class="fas fa-user-plus"></i>
+                Register
+            </button>
+
+        </form>
+
+        <div class="login-redirect">
+            Already have an account?
+            <a href="/login/">Sign in →</a>
+        </div>
+
+        <div class="back-home">
+            <a href="/">
+                <i class="fas fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+
+        <hr>
+
+        <div class="note">
+            <i class="fas fa-shield-alt"></i>
+            Simple, secure & private
+        </div>
+
+    </div>
+
+    <!-- 
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const messageEl = document.getElementById('globalMessage');
+            const passwordInput = document.getElementById('password');
+            const strengthBars = document.querySelectorAll('.password-strength .bar');
+            const strengthText = document.getElementById('passwordStrengthText');
+
+            // Show message function
+            function showMessage(message, type = 'info') {
+                messageEl.textContent = message;
+                messageEl.className = 'message-area msg-' + type;
+                messageEl.style.display = 'block';
+            }
+
+            // Hide message
+            function hideMessage() {
+                messageEl.style.display = 'none';
+                messageEl.className = 'message-area';
+            }
+
+            // Password strength checker
+            function checkPasswordStrength(password) {
+                let score = 0;
+                if (password.length >= 8) score++;
+                if (password.match(/[a-z]/) && password.match(/[A-Z]/)) score++;
+                if (password.match(/\d/)) score++;
+                if (password.match(/[^a-zA-Z\d]/)) score++;
+                return score;
+            }
+
+            // Update password strength UI
+            function updatePasswordStrength() {
+                const password = passwordInput.value;
+                const score = checkPasswordStrength(password);
+                
+                // Reset bars
+                strengthBars.forEach((bar, index) => {
+                    bar.className = 'bar';
+                    if (index < score && password.length > 0) {
+                        if (score <= 1) bar.classList.add('active', 'weak');
+                        else if (score <= 2) bar.classList.add('active', 'medium');
+                        else if (score >= 3) bar.classList.add('active', 'strong');
+                    }
+                });
+
+                // Update text
+                if (password.length === 0) {
+                    strengthText.textContent = '';
+                } else if (score <= 1) {
+                    strengthText.textContent = 'Weak password — add more variety';
+                } else if (score === 2) {
+                    strengthText.textContent = 'Medium password — could be stronger';
+                } else if (score >= 3) {
+                    strengthText.textContent = 'Strong password!';
+                }
+            }
+
+            // Password input listener
+            passwordInput.addEventListener('input', updatePasswordStrength);
+
+            // Form validation and submission
+            form.addEventListener('submit', function(e) {
+                // Clear previous messages
+                hideMessage();
+
+                // Get form values
+                const fullName = document.getElementById('fullName').value.trim();
+                const username = document.getElementById('username').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const address = document.getElementById('address').value.trim();
+                const password = passwordInput.value;
+                const danceStyle = document.getElementById('dance_style').value;
+
+                // Validation
+                let errors = [];
+
+                if (!fullName) errors.push('Full name is required');
+                if (fullName.length < 2) errors.push('Full name must be at least 2 characters');
+
+                if (!username) errors.push('Username is required');
+                if (username.length < 3) errors.push('Username must be at least 3 characters');
+                if (!/^[a-zA-Z0-9_]+$/.test(username)) errors.push('Username can only contain letters, numbers, and underscores');
+
+                if (!email) errors.push('Email is required');
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Please enter a valid email address');
+
+                if (!phone) errors.push('Phone number is required');
+                if (!/^[\d\s+()-]{7,15}$/.test(phone)) errors.push('Please enter a valid phone number');
+
+                if (!address) errors.push('Address is required');
+
+                if (!password) errors.push('Password is required');
+                if (password.length < 8) errors.push('Password must be at least 8 characters');
+                if (password.length > 0 && !/[a-z]/.test(password)) errors.push('Password must contain a lowercase letter');
+                if (password.length > 0 && !/[A-Z]/.test(password)) errors.push('Password must contain an uppercase letter');
+                if (password.length > 0 && !/\d/.test(password)) errors.push('Password must contain a number');
+
+                if (!danceStyle) errors.push('Please select a dance style');
+
+                if (errors.length > 0) {
+                    e.preventDefault();
+                    showMessage('❌ ' + errors.join(' • '), 'error');
+                    return;
+                }
+
+                // If all validation passes, allow form submission
+                showMessage('✓ Creating your account...', 'info');
+            });
+
+            // Real-time validation for username
+            document.getElementById('username').addEventListener('input', function() {
+                const val = this.value;
+                if (val && !/^[a-zA-Z0-9_]+$/.test(val)) {
+                    this.style.borderColor = '#b13e3e';
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+
+            // Real-time validation for email
+            document.getElementById('email').addEventListener('input', function() {
+                const val = this.value;
+                if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+                    this.style.borderColor = '#b13e3e';
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+
+            // Handle login link click
+            document.getElementById('loginLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = '/login/';
+            });
+        });
+    </script> -->
+</body>
+
+</html>

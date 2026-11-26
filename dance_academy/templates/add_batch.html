@@ -1,0 +1,627 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Batch | Rhythm Dance Academy</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f8;
+            min-height: 100vh;
+            color: #2d0a12;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #fff;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #e63b5c;
+        }
+
+        .header a {
+            text-decoration: none;
+            color: #e63b5c;
+            font-weight: 600;
+        }
+
+        /* PAGE */
+
+        .page-container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .page-heading i {
+            font-size: 45px;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            color: #e63b5c;
+        }
+
+        .page-heading p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* FORM */
+
+        .form-card {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 35px rgba(120, 0, 40, .10);
+            border: 1px solid #ffe0e9;
+        }
+
+        .form-title {
+            font-size: 22px;
+            color: #85002d;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ffe0e9;
+            padding-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #630020;
+        }
+
+        .form-group label i {
+            color: #ff4d6d;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e9c4d1;
+            border-radius: 12px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            background: #fff;
+            transition: .3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255,77,109,.12);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        /* BATCH TYPE */
+
+        .batch-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .batch-option {
+            position: relative;
+        }
+
+        .batch-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .batch-option label {
+            display: block;
+            padding: 20px;
+            border: 2px solid #f2d3df;
+            border-radius: 15px;
+            cursor: pointer;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .batch-option label i {
+            display: block;
+            font-size: 25px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        .batch-option label span {
+            font-size: 14px;
+            font-weight: 600;
+            color: #630020;
+        }
+
+        .batch-option input[type="radio"]:checked + label {
+            border-color: #ff4d6d;
+            background: #fff0f5;
+        }
+
+        /* BUTTONS */
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff4d6d, #c5004b);
+            color: #fff;
+        }
+
+        .submit-btn:hover {
+            background: #e63b5c;
+            transform: translateY(-2px);
+        }
+
+        .back-btn {
+            background: #fff;
+            border: 2px solid #ff4d6d;
+            color: #ff4d6d;
+        }
+
+        .back-btn:hover {
+            background: #ff4d6d;
+            color: #fff;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .message.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #790027;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-style: italic;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 600px) {
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 27px;
+            }
+
+            .page-heading h1 {
+                font-size: 35px;
+            }
+
+            .form-card {
+                padding: 25px 18px;
+            }
+
+            .batch-options {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="logo">
+            Rhythm Dance Academy
+        </div>
+
+
+
+    </header>
+
+
+    <!-- PAGE -->
+
+    <div class="page-container">
+
+
+        <!-- HEADING -->
+
+        <div class="page-heading">
+
+            <i class="fa-solid fa-calendar-plus"></i>
+
+            <h1>Add Dance Batch</h1>
+
+            <p>
+                Create weekday and weekend batches for your dance courses.
+            </p>
+
+        </div>
+
+
+        <!-- FORM CARD -->
+
+        <div class="form-card">
+
+            <h2 class="form-title">
+                <i class="fa-solid fa-clipboard-list"></i>
+                Batch Information
+            </h2>
+
+
+            <!-- MESSAGES -->
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message {{ message.tags }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- COURSE -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-music"></i>
+                        Course Name
+                    </label>
+
+                    <select name="course" required>
+
+                        <option value="">
+                            Select Course
+                        </option>
+
+                        {% for course in courses %}
+
+                            <option value="{{ course.id }}">
+                                {{ course.course_name }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- BATCH TYPE -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Batch Type
+                    </label>
+
+                    <div class="batch-options">
+
+
+                        <!-- WEEKDAY -->
+
+                        <div class="batch-option">
+
+                            <input type="radio"
+                                   name="batch_type"
+                                   id="weekday"
+                                   value="Weekdays"
+                                   required>
+
+                            <label for="weekday">
+
+                                <i class="fa-solid fa-calendar-week"></i>
+
+                                <span>
+                                    Weekdays
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <!-- WEEKEND -->
+
+                        <div class="batch-option">
+
+                            <input type="radio"
+                                   name="batch_type"
+                                   id="weekend"
+                                   value="Weekend">
+
+                            <label for="weekend">
+
+                                <i class="fa-solid fa-calendar"></i>
+
+                                <span>
+                                    Weekend
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- BATCH NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-tag"></i>
+                        Batch Name
+                    </label>
+
+                    <input type="text"
+                           name="batch_name"
+                           id="batch_name"
+                           placeholder="Example: Batch 1 – Weekdays"
+                           required>
+
+                </div>
+
+
+                <!-- BATCH DAYS -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Batch Days
+                    </label>
+
+                    <input type="text"
+                           name="batch_day"
+                           id="batch_day"
+                           placeholder="Example: Monday, Wednesday & Friday"
+                           required>
+
+                </div>
+
+
+                <!-- CLASS TIME -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-regular fa-clock"></i>
+                        Class Timing
+                    </label>
+
+                    <input type="text"
+                           name="class_time"
+                           placeholder="Example: 5:00 PM - 6:00 PM"
+                           required>
+
+                </div>
+
+
+                <!-- TOTAL SEATS -->
+
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-users"></i>
+                        Total Seats
+                    </label>
+
+                    <input type="number"
+                           name="total_seats"
+                           min="1"
+                           value="20"
+                           required>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn submit-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Batch
+
+                    </button>
+
+
+
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Move • Express • Be You
+        </p>
+
+    </footer>
+
+
+    <!-- BATCH TYPE AUTO-FILL -->
+
+    <script>
+
+        const weekdayRadio = document.getElementById("weekday");
+        const weekendRadio = document.getElementById("weekend");
+
+        const batchName = document.getElementById("batch_name");
+        const batchDay = document.getElementById("batch_day");
+
+        weekdayRadio.addEventListener("change", function() {
+
+            if (weekdayRadio.checked) {
+
+                batchName.value = "Batch 1 - Weekdays";
+
+                batchDay.value = "Monday, Wednesday & Friday";
+
+            }
+
+        });
+
+
+        weekendRadio.addEventListener("change", function() {
+
+            if (weekendRadio.checked) {
+
+                batchName.value = "Batch 2 - Weekend";
+
+                batchDay.value = "Saturday & Sunday";
+
+            }
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

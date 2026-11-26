@@ -1,0 +1,357 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Course | Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #2d0a12;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            text-decoration: none;
+            color: #e63b5c;
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: #2d0a12;
+        }
+
+        .form-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(45, 10, 18, 0.08);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading .icon {
+            width: 65px;
+            height: 65px;
+            background: #fff0f3;
+            color: #e63b5c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            font-size: 24px;
+        }
+
+        .heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+        }
+
+        .heading p {
+            font-size: 13px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        label i {
+            color: #e63b5c;
+            margin-right: 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #eadde0;
+            border-radius: 9px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.1);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #fff8fa;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .current-image {
+            margin-top: 15px;
+        }
+
+        .current-image img {
+            width: 150px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #fff0f3;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .current-image small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .submit-btn, .cancel-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 9px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .submit-btn {
+            border: none;
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .submit-btn:hover {
+            background: #e63b5c;
+        }
+
+        .cancel-btn {
+            border: 1px solid #eadde0;
+            color: #555;
+            background: white;
+        }
+
+        .cancel-btn:hover {
+            background: #fff0f3;
+        }
+
+        .message {
+            padding: 12px;
+            background: #fff0f3;
+            color: #e63b5c;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .form-card {
+                padding: 25px 18px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Back Button -->
+    <a href="{% url 'course_list' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Courses
+    </a>
+
+    <div class="form-card">
+
+        <!-- Heading -->
+        <div class="heading">
+            <div class="icon">
+                <i class="fas fa-pen-to-square"></i>
+            </div>
+
+            <h1>Edit Course</h1>
+            <p>Update the dance course information</p>
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Edit Course Form -->
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Course Name -->
+            <div class="form-group">
+                <label>
+                    <i class="fas fa-music"></i> Course Name
+                </label>
+
+                <input type="text"
+                       name="course_name"
+                       value="{{ course.course_name }}"
+                       required>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label>
+                    <i class="fas fa-align-left"></i> Description
+                </label>
+
+                <textarea name="description" required>{{ course.description }}</textarea>
+            </div>
+
+            <!-- Duration and Fee -->
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-clock"></i> Duration
+                    </label>
+
+                    <input type="text"
+                           name="duration"
+                           value="{{ course.duration }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-indian-rupee-sign"></i> Course Fee
+                    </label>
+
+                    <input type="number"
+                           name="fee"
+                           value="{{ course.fee }}"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+            </div>
+
+            <!-- Total Classes -->
+            <div class="form-group">
+                <label>
+                    <i class="fas fa-calendar-check"></i> Total Classes
+                </label>
+
+                <input type="number"
+                       name="total_classes"
+                       value="{{ course.total_classes }}"
+                       min="1"
+                       required>
+            </div>
+
+            <!-- Course Image -->
+            <div class="form-group">
+                <label>
+                    <i class="fas fa-image"></i> Change Course Image
+                </label>
+
+                <input type="file"
+                       name="image"
+                       accept="image/*">
+
+                {% if course.image %}
+                    <div class="current-image">
+                        <img src="{{ course.image.url }}" alt="Current course image">
+                        <small>Current Course Image</small>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Buttons -->
+            <div class="btn-group">
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i> Update Course
+                </button>
+
+                <a href="{% url 'course_list' %}" class="cancel-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

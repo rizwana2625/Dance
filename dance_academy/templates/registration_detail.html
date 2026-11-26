@@ -1,0 +1,918 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details | Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #2d0a12;
+        }
+
+        .main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        /* BACK BUTTON */
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e63b5c;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: #b91c3b;
+            transform: translateX(-3px);
+        }
+
+        /* HEADING */
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            color: #2d0a12;
+        }
+
+        .heading p {
+            color: #92717b;
+            font-size: 13px;
+        }
+
+        /* DETAILS CARD */
+
+        .details-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 18px rgba(45,10,18,.06);
+            border: 1px solid #f3e5e9;
+        }
+
+        /* PROFILE */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #f3e5e9;
+            margin-bottom: 25px;
+        }
+
+        .profile-icon {
+            width: 65px;
+            height: 65px;
+            min-width: 65px;
+            background: #fff0f3;
+            color: #ff4d6d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+
+        .profile h2 {
+            font-size: 20px;
+            color: #2d0a12;
+            overflow-wrap: anywhere;
+        }
+
+        .profile p {
+            font-size: 12px;
+            color: #92717b;
+            overflow-wrap: anywhere;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            margin-bottom: 18px;
+            color: #2d0a12;
+        }
+
+        /* DETAILS GRID */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .detail-item {
+            background: #fff8fa;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #f8e8ed;
+            min-width: 0;
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 11px;
+            color: #92717b;
+            margin-bottom: 7px;
+        }
+
+        .detail-item p {
+            font-size: 13px;
+            font-weight: 600;
+            color: #2d0a12;
+            overflow-wrap: anywhere;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pending {
+            background: #fff2d6;
+            color: #9a6500;
+        }
+
+        .accepted {
+            background: #e1f7e8;
+            color: #16803c;
+        }
+
+        .rejected {
+            background: #ffe3e3;
+            color: #c62828;
+        }
+
+        .payment {
+            background: #e1f7e8;
+            color: #16803c;
+        }
+
+        .not-paid {
+            background: #f0e8eb;
+            color: #765d66;
+        }
+
+        /* BATCH INFORMATION */
+
+        .batch-section {
+            margin-top: 30px;
+        }
+
+        .batch-card {
+            background: #fff0f3;
+            border: 1px solid #f5d6df;
+            padding: 22px;
+            border-radius: 12px;
+        }
+
+        .batch-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .batch-icon {
+            width: 48px;
+            height: 48px;
+            background: #ff4d6d;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 20px;
+        }
+
+        .batch-header h4 {
+            font-size: 17px;
+            color: #2d0a12;
+        }
+
+        .batch-header p {
+            font-size: 12px;
+            color: #92717b;
+        }
+
+        .batch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .batch-item {
+            background: white;
+            border: 1px solid #f3e5e9;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .batch-item label {
+            display: block;
+            font-size: 11px;
+            color: #92717b;
+            margin-bottom: 7px;
+        }
+
+        .batch-item p {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d0a12;
+            overflow-wrap: anywhere;
+        }
+
+        .batch-item i {
+            color: #e63b5c;
+            margin-right: 7px;
+        }
+
+        .no-batch {
+            background: #f0e8eb;
+            padding: 18px;
+            border-radius: 10px;
+            color: #765d66;
+            font-size: 13px;
+        }
+
+        /* COURSE PROGRESS */
+
+        .progress-section {
+            margin-top: 30px;
+        }
+
+        .progress-card {
+            background: #fff8fa;
+            border: 1px solid #f8e8ed;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .progress-top label {
+            font-size: 12px;
+            color: #92717b;
+            font-weight: 500;
+        }
+
+        .progress-percent {
+            color: #e63b5c;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: #f3dfe5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e63b5c, #ff8299);
+            border-radius: 10px;
+        }
+
+        .lesson-count {
+            font-size: 12px;
+            color: #92717b;
+            margin-top: 10px;
+        }
+
+        /* COMPLETION */
+
+        .completion-box {
+            margin-top: 20px;
+            padding: 17px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .completion-box i {
+            font-size: 23px;
+        }
+
+        .completion-box strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .completion-box p {
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .completion-box.completed {
+            background: #e1f7e8;
+            color: #16803c;
+        }
+
+        .completion-box.in-progress {
+            background: #fff2d6;
+            color: #9a6500;
+        }
+
+        .completion-box.not-started {
+            background: #f0e8eb;
+            color: #765d66;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: 0.3s;
+        }
+
+        .btn-accept {
+            background: #e1f7e8;
+            color: #16803c;
+        }
+
+        .btn-reject {
+            background: #ffe3e3;
+            color: #c62828;
+        }
+
+        .btn-schedule {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.85;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:600px) {
+
+            .main {
+                padding: 20px 12px;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+            .details-grid,
+            .batch-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .heading h1 {
+                font-size: 30px;
+            }
+
+            .profile h2 {
+                font-size: 17px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="main">
+
+    <!-- BACK BUTTON -->
+
+    <a href="{% url 'admin_join' %}" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Registrations
+    </a>
+
+    <!-- PAGE HEADING -->
+
+    <div class="heading">
+        <h1>Student Details</h1>
+        <p>Complete registration and batch information.</p>
+    </div>
+
+    <section class="details-card">
+
+        <!-- STUDENT PROFILE -->
+
+        <div class="profile">
+
+            <div class="profile-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div>
+                <h2>{{ r.full_name|default:"Student" }}</h2>
+                <p>{{ r.email|default:"N/A" }}</p>
+            </div>
+
+        </div>
+
+        <!-- PERSONAL INFORMATION -->
+
+        <h3 class="section-title">Personal Information</h3>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <label>Student Name</label>
+                <p>{{ r.full_name|default:"N/A" }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Email Address</label>
+                <p>{{ r.email|default:"N/A" }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Phone Number</label>
+                <p>{{ r.phone|default:"N/A" }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Date of Birth</label>
+                <p>
+                    {% if r.dob %}
+                        {{ r.dob|date:"d M Y" }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Course Name</label>
+                <p>{{ r.course.course_name|default:"N/A" }}</p>
+            </div>
+
+        </div>
+
+        <!-- BATCH INFORMATION -->
+
+        <div class="batch-section">
+
+            <h3 class="section-title">Batch Information</h3>
+
+            {% if r.batch %}
+
+                <div class="batch-card">
+
+                    <div class="batch-header">
+
+                        <div class="batch-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+
+                        <div>
+                            <h4>{{ r.batch.batch_name }}</h4>
+                            <p>Selected Class Batch</p>
+                        </div>
+
+                    </div>
+
+                    <div class="batch-grid">
+
+                        <!-- COURSE -->
+
+                        <div class="batch-item">
+
+                            <label>
+                                <i class="fas fa-book"></i>
+                                Course
+                            </label>
+
+                            <p>
+                                {{ r.batch.course.course_name|default:"N/A" }}
+                            </p>
+
+                        </div>
+
+                        
+
+                     
+
+                        <!-- DAYS -->
+
+                        <div class="batch-item">
+
+                            <label>
+                                <i class="fas fa-calendar-day"></i>
+                                Class Days
+                            </label>
+
+                            <p>
+                                {{ r.batch.batch_day|default:"N/A" }}
+                            </p>
+
+                        </div>
+
+                        <!-- TIME -->
+
+                        <div class="batch-item">
+
+                            <label>
+                                <i class="fas fa-clock"></i>
+                                Class Time
+                            </label>
+
+                            <p>
+                                {{ r.batch.class_time|default:"N/A" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <div class="no-batch">
+                    <i class="fas fa-info-circle"></i>
+                    This student has not selected a batch.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- REGISTRATION INFORMATION -->
+
+        <div style="margin-top:30px;">
+
+            <h3 class="section-title">Registration Information</h3>
+
+            <div class="details-grid">
+
+                <!-- REGISTRATION DATE -->
+
+                <div class="detail-item">
+
+                    <label>Registration Date</label>
+
+                    <p>
+                        {% if r.created_at %}
+                            {{ r.created_at|date:"d M Y" }}
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                <!-- REGISTRATION STATUS -->
+
+                <div class="detail-item">
+
+                    <label>Registration Status</label>
+
+                    {% if r.status == "Accepted" %}
+
+                        <span class="status accepted">
+                            <i class="fas fa-check-circle"></i>
+                            Accepted
+                        </span>
+
+                    {% elif r.status == "Rejected" %}
+
+                        <span class="status rejected">
+                            <i class="fas fa-times-circle"></i>
+                            Rejected
+                        </span>
+
+                    {% else %}
+
+                        <span class="status pending">
+                            <i class="fas fa-clock"></i>
+                            Pending
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- PAYMENT STATUS -->
+
+                <div class="detail-item">
+
+                    <label>Payment Status</label>
+
+                    {% if payment_status == "success" %}
+
+                        <span class="status payment">
+                            <i class="fas fa-check-circle"></i>
+                            Paid
+                        </span>
+
+                    {% elif payment_status == "pending" %}
+
+                        <span class="status pending">
+                            <i class="fas fa-clock"></i>
+                            Pending
+                        </span>
+
+                    {% elif payment_status == "failed" %}
+
+                        <span class="status rejected">
+                            <i class="fas fa-times-circle"></i>
+                            Failed
+                        </span>
+
+                    {% else %}
+
+                        <span class="status not-paid">
+                            <i class="fas fa-wallet"></i>
+                            Not Paid
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- COURSE COMPLETION DATE -->
+
+                <div class="detail-item">
+
+                    <label>Course Completion Date</label>
+
+                    <p>
+                        {% if r.completed_at %}
+                            {{ r.completed_at|date:"d M Y" }}
+                        {% else %}
+                            Not Completed
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COURSE PROGRESS -->
+
+        <div class="progress-section">
+
+            <h3 class="section-title">Course Progress</h3>
+
+            {% with total=r.total_lessons completed=r.completed_lessons|default:0 %}
+
+                {% if total > 0 %}
+
+                    {% widthratio completed total 100 as progress %}
+
+                    <div class="progress-card">
+
+                        <div class="progress-top">
+
+                            <label>Completed Lessons</label>
+
+                            {% if completed >= total %}
+
+                                <span class="progress-percent">100%</span>
+
+                            {% else %}
+
+                                <span class="progress-percent">
+                                    {{ progress }}%
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            {% if completed >= total %}
+
+                                <div class="progress-fill"
+                                     style="width:100%;"></div>
+
+                            {% else %}
+
+                                <div class="progress-fill"
+                                     style="width:{{ progress }}%;"></div>
+
+                            {% endif %}
+
+                        </div>
+
+                        <p class="lesson-count">
+                            {{ completed }} / {{ total }} Lessons Completed
+                        </p>
+
+                    </div>
+
+                    <!-- COURSE COMPLETION MESSAGE -->
+
+                    {% if completed >= total %}
+
+                        <div class="completion-box completed">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <div>
+                                <strong>Course Completed!</strong>
+                                <p>The student has completed all course lessons.</p>
+                            </div>
+
+                        </div>
+
+                    {% elif completed > 0 %}
+
+                        <div class="completion-box in-progress">
+
+                            <i class="fas fa-spinner"></i>
+
+                            <div>
+                                <strong>Course In Progress</strong>
+                                <p>The student still has lessons remaining.</p>
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="completion-box not-started">
+
+                            <i class="fas fa-hourglass-start"></i>
+
+                            <div>
+                                <strong>Course Not Started</strong>
+                                <p>No lessons have been completed yet.</p>
+                            </div>
+
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="progress-card">
+
+                        <div class="progress-top">
+
+                            <label>Course Progress</label>
+
+                            <span class="progress-percent">0%</span>
+
+                        </div>
+
+                        <div class="progress-bar">
+
+                            <div class="progress-fill"
+                                 style="width:0%;"></div>
+
+                        </div>
+
+                        <p class="lesson-count">
+                            Course lesson information is not available.
+                        </p>
+
+                    </div>
+
+                    <div class="completion-box not-started">
+
+                        <i class="fas fa-hourglass-start"></i>
+
+                        <div>
+                            <strong>Course Progress Not Available</strong>
+                            <p>Total lessons have not been configured.</p>
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="action-buttons">
+
+            {% if r.status == "Pending" %}
+
+                <!-- ACCEPT REGISTRATION -->
+
+                <a href="{% url 'update_registration_status' r.id 'Accepted' %}"
+                   class="btn btn-accept"
+                   onclick="return confirm('Are you sure you want to accept this registration?');">
+
+                    <i class="fas fa-check"></i>
+                    Accept Registration
+
+                </a>
+
+                <!-- REJECT REGISTRATION -->
+
+                <a href="{% url 'update_registration_status' r.id 'Rejected' %}"
+                   class="btn btn-reject"
+                   onclick="return confirm('Are you sure you want to reject this registration?');">
+
+                    <i class="fas fa-times"></i>
+                    Reject Registration
+
+                </a>
+
+            {% elif r.status == "Accepted" %}
+
+                <!-- ADD CLASS SCHEDULE -->
+
+                <a href="{% url 'add_schedule' %}?registration_id={{ r.id }}"
+                   class="btn btn-schedule">
+
+                    <i class="fas fa-calendar-plus"></i>
+                    Add Class Schedule
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

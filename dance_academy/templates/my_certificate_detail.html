@@ -1,0 +1,471 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Certificate | Rhythm Dance Academy</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .page-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Back Button */
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            background: #2d0a12;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        /* Certificate */
+
+        .certificate-wrapper {
+            background: white;
+            padding: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .certificate {
+            position: relative;
+            min-height: 700px;
+            border: 10px double #d4af37;
+            padding: 55px 70px;
+            text-align: center;
+            background: #fffdf8;
+        }
+
+        /* Decorative Border */
+
+        .certificate::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid #d4af37;
+            pointer-events: none;
+        }
+
+        .academy-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #2d0a12;
+            margin-bottom: 5px;
+        }
+
+        .academy-subtitle {
+            color: #d4af37;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .certificate-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 44px;
+            font-weight: 700;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .presented-text {
+            font-size: 17px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .student-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 46px;
+            font-weight: 700;
+            color: #2d0a12;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            padding: 0 35px 5px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            max-width: 750px;
+            margin: 15px auto;
+            line-height: 1.8;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .course-name {
+            font-size: 25px;
+            font-weight: 600;
+            color: #ff4d6d;
+            margin: 15px 0;
+        }
+
+        .certificate-info {
+            display: flex;
+            justify-content: center;
+            gap: 70px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            min-width: 180px;
+        }
+
+        .info-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2d0a12;
+        }
+
+        .signatures {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 60px;
+            gap: 50px;
+        }
+
+        .signature {
+            width: 220px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #555;
+            padding-top: 8px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .certificate-number {
+            position: absolute;
+            bottom: 25px;
+            left: 0;
+            right: 0;
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* Download Button */
+
+        .button-area {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #e63b5c;
+            color: white;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+
+            .certificate {
+                padding: 40px 25px;
+                min-height: 650px;
+            }
+
+            .academy-name {
+                font-size: 32px;
+            }
+
+            .certificate-title {
+                font-size: 34px;
+            }
+
+            .student-name {
+                font-size: 35px;
+            }
+
+            .certificate-info {
+                gap: 25px;
+            }
+
+            .signatures {
+                margin-top: 40px;
+            }
+        }
+
+        /* Print */
+
+        @media print {
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .back-btn,
+            .button-area {
+                display: none !important;
+            }
+
+            .page-container {
+                max-width: 100%;
+            }
+
+            .certificate-wrapper {
+                padding: 0;
+                box-shadow: none;
+            }
+
+            .certificate {
+                min-height: 100vh;
+                width: 100%;
+                border: 10px double #d4af37;
+            }
+
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="page-container">
+
+        <!-- Back -->
+
+        <a href="{% url 'profile' %}" class="back-btn">
+
+            <i class="fas fa-arrow-left"></i>
+
+            Back to Profile
+
+        </a>
+
+
+        <!-- Certificate -->
+
+        <div class="certificate-wrapper">
+
+            <div class="certificate">
+
+                <div class="academy-name">
+                    Rhythm Dance Academy
+                </div>
+
+                <div class="academy-subtitle">
+                    Dance • Passion • Excellence
+                </div>
+
+
+                <div class="certificate-title">
+                    {{ certificate.certificate_name }}
+                </div>
+
+
+                <div class="presented-text">
+                    This certificate is proudly presented to
+                </div>
+
+
+                <div class="student-name">
+                    {{ certificate.user.full_name }}
+                </div>
+
+
+                <div class="description">
+
+                    This certificate is awarded in recognition
+                    of the successful completion of the dance
+                    course
+
+                    <div class="course-name">
+                        {{ certificate.course.course_name }}
+                    </div>
+
+                    at Rhythm Dance Academy.
+
+                </div>
+
+
+                <!-- Certificate Information -->
+
+                <div class="certificate-info">
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Grade
+                        </span>
+
+                        <span class="info-value">
+                            {{ certificate.grade }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Instructor
+                        </span>
+
+                        <span class="info-value">
+
+                            {% if certificate.trainer %}
+                            {{ certificate.trainer.name }}
+                            {% else %}
+                            Rhythm Dance Academy
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Issue Date
+                        </span>
+
+                        <span class="info-value">
+                            {{ certificate.issue_date }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Signatures -->
+
+                <div class="signatures">
+
+                    <div class="signature">
+
+                        <div class="signature-line">
+                            Dance Instructor
+                        </div>
+
+                    </div>
+
+
+                    <div class="signature">
+
+                        <div class="signature-line">
+                            Rhythm Dance Academy
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Certificate Number -->
+
+                <div class="certificate-number">
+
+                    Certificate No:
+                    <strong>
+                        {{ certificate.certificate_number }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Download Button -->
+
+        <div class="button-area">
+
+            <a href="{% url 'my_certificate_detail' certificate.id %}">
+                View Certificate
+            </a>
+
+            <a href="{% url 'download_certificate' certificate.id %}">
+                Download PDF
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

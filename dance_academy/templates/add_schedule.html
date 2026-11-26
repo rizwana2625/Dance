@@ -1,0 +1,514 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Class Schedule | Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff5f7;
+            color: #2d0a12;
+            min-height: 100vh;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #e63b5c;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .back-link:hover {
+            color: #b91c43;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(45, 10, 18, 0.08);
+        }
+
+        /* Heading */
+        .heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            background: #fff0f3;
+            color: #e63b5c;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 27px;
+        }
+
+        .heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            color: #2d0a12;
+        }
+
+        .heading p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #e63b5c;
+            margin: 25px 0 17px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3dce2;
+        }
+
+        .section-title i {
+            margin-right: 8px;
+        }
+
+        /* Student Details */
+        .student-details {
+            background: #fff5f7;
+            border: 1px solid #f5d8df;
+            padding: 20px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .detail-label {
+            display: block;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d0a12;
+            overflow-wrap: anywhere;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #2d0a12;
+        }
+
+        label i {
+            color: #e63b5c;
+            margin-right: 6px;
+        }
+
+        /* Inputs */
+        input,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #ead6dc;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.10);
+        }
+
+        input[type="date"] {
+            cursor: pointer;
+        }
+
+        .hint {
+            color: #999;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        /* Google Meet Information */
+        .meet-info {
+            background: #f0f9ff;
+            border: 1px solid #cce8fa;
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 10px;
+            color: #25617d;
+            font-size: 12px;
+        }
+
+        /* Django Messages */
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            color: #c62828;
+            border: 1px solid #ffcaca;
+        }
+
+        .alert-success {
+            background: #eaf8ee;
+            color: #218044;
+            border: 1px solid #bce8c8;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .submit-btn,
+        .cancel-btn {
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .submit-btn {
+            flex: 1;
+            color: #fff;
+            background: #ff4d6d;
+        }
+
+        .submit-btn:hover {
+            background: #e63b5c;
+        }
+
+        .cancel-btn {
+            background: #f1f1f1;
+            color: #555;
+        }
+
+        .cancel-btn:hover {
+            background: #e5e5e5;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .form-grid,
+            .student-details {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 28px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Back Link -->
+    <a href="{% url 'schedule_classes' %}" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Schedule
+    </a>
+
+    <div class="form-card">
+
+        <!-- Heading -->
+        <div class="heading">
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-calendar-plus"></i>
+            </div>
+
+            <h1>Add Class Schedule</h1>
+
+            <p>
+                Schedule a dance class for an accepted student registration.
+            </p>
+
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+            <div class="alert
+                {% if message.tags == 'error' %}
+                    alert-error
+                {% else %}
+                    alert-success
+                {% endif %}">
+
+                <i class="fa-solid
+                    {% if message.tags == 'error' %}
+                        fa-circle-exclamation
+                    {% else %}
+                        fa-circle-check
+                    {% endif %}">
+                </i>
+
+                {{ message }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        <!-- Student Information -->
+        <h3 class="section-title">
+            <i class="fa-solid fa-user-graduate"></i>
+            Student Information
+        </h3>
+
+        <div class="student-details">
+
+            <!-- Student Name -->
+            <div>
+
+                <span class="detail-label">
+                    Student Name
+                </span>
+
+                <span class="detail-value">
+                    {{ selected_user.full_name }}
+                </span>
+
+            </div>
+
+            <!-- Course Name -->
+            <div>
+
+                <span class="detail-label">
+                    Course Name
+                </span>
+
+                <span class="detail-value">
+                    {{ selected_course.course_name }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Schedule Form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="registration_id"
+                   value="{{ registration.id }}">
+
+            <h3 class="section-title">
+                <i class="fa-solid fa-calendar-days"></i>
+                Class Schedule Details
+            </h3>
+
+            <div class="form-grid">
+
+                <!-- Trainer -->
+                <div class="form-group full">
+
+                    <label>
+                        <i class="fa-solid fa-user-tie"></i>
+                        Select Trainer
+                    </label>
+
+                    <select name="trainer" required>
+
+                        <option value="">
+                            Select Trainer
+                        </option>
+
+                        {% for trainer in trainers %}
+
+                        <option value="{{ trainer.id }}">
+                            {{ trainer.name }} - {{ trainer.specialization }}
+                        </option>
+
+                        {% empty %}
+
+                        <option value="" disabled>
+                            No trainers available for this course
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Class Date -->
+                <div class="form-group">
+
+                    <label>
+                        <i class="fa-solid fa-calendar"></i>
+                        Class Date
+                    </label>
+
+                    <input type="date"
+                           name="date"
+                           min="{{ today|date:'Y-m-d' }}"
+                           required>
+
+                </div>
+
+                <!-- Google Meet Link -->
+                <div class="form-group full">
+
+                    <label>
+                        <i class="fa-solid fa-video"></i>
+                        Google Meet Link
+                    </label>
+
+                    <input type="url"
+                           name="meet_link"
+                           placeholder="https://meet.google.com/xxx-xxxx-xxx">
+
+                    <p class="hint">
+                        Enter the Google Meet link for online dance classes.
+                    </p>
+
+                    <div class="meet-info">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        Enter a valid Google Meet URL beginning with
+                        https://meet.google.com/
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group">
+
+                <a href="{% url 'schedule_classes' %}"
+                   class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="submit-btn">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Save Schedule
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

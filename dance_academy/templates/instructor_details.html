@@ -1,0 +1,982 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ instructor.name }} | Rhythm Dance Academy</title>
+
+<!-- ================= GOOGLE FONTS ================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+>
+
+<!-- ================= FONT AWESOME ================= -->
+
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+    /* =====================================================
+       RESET
+    ===================================================== */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #fff5f7;
+        color: #333;
+        line-height: 1.6;
+    }
+
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    .navbar {
+        width: 100%;
+        background: #ffffff;
+
+        padding: 18px 8%;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo {
+        font-family: 'Cormorant Garamond', serif;
+
+        font-size: 32px;
+        font-weight: 700;
+
+        color: #e63b5c;
+
+        white-space: nowrap;
+    }
+
+    .logo span {
+        color: #333;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+
+        color: #333;
+
+        font-size: 15px;
+        font-weight: 500;
+
+        transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        color: #e63b5c;
+    }
+
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .hero {
+        min-height: 280px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        padding: 60px 20px;
+
+        background:
+            linear-gradient(
+                rgba(230, 59, 92, 0.88),
+                rgba(255, 77, 109, 0.88)
+            ),
+            url("{% static 'images/dance-bg.jpg' %}");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+    }
+
+    .hero-content h1 {
+        font-family: 'Cormorant Garamond', serif;
+
+        font-size: 56px;
+        font-weight: 700;
+
+        color: #ffffff;
+
+        margin-bottom: 8px;
+    }
+
+    .hero-content p {
+        color: #ffffff;
+        font-size: 16px;
+    }
+
+
+    /* =====================================================
+       MAIN SECTION
+    ===================================================== */
+
+    .section {
+        padding: 70px 8%;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+
+    /* =====================================================
+       BACK BUTTON
+    ===================================================== */
+
+    .back-wrapper {
+        margin-bottom: 25px;
+    }
+
+    .back-btn {
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 8px;
+
+        text-decoration: none;
+
+        color: #e63b5c;
+
+        font-size: 14px;
+        font-weight: 600;
+
+        transition: 0.3s ease;
+    }
+
+    .back-btn:hover {
+        color: #b92c48;
+        transform: translateX(-3px);
+    }
+
+
+
+    .instructor-detail-card {
+        background: #ffffff;
+
+        border-radius: 25px;
+
+        overflow: hidden;
+
+        display: grid;
+
+        grid-template-columns: 0.9fr 1.1fr;
+
+        box-shadow:
+            0 12px 40px rgba(0, 0, 0, 0.10);
+
+        border: 1px solid #f1e1e5;
+    }
+
+
+    /* =====================================================
+       IMAGE SECTION
+    ===================================================== */
+
+    .instructor-image {
+        min-height: 500px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #fff0f3,
+                #ffe3e8
+            );
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 30px;
+    }
+
+    .instructor-image img {
+        width: 100%;
+        max-width: 380px;
+
+        height: 440px;
+
+        object-fit: cover;
+
+        border-radius: 20px;
+
+        display: block;
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .default-image {
+        width: 100%;
+        max-width: 380px;
+
+        height: 440px;
+
+        border-radius: 20px;
+
+        background:
+            linear-gradient(
+                135deg,
+                #ff4d6d,
+                #e63b5c
+            );
+
+        color: #ffffff;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        flex-direction: column;
+
+        box-shadow:
+            0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .default-image i {
+        font-size: 90px;
+        margin-bottom: 15px;
+    }
+
+    .default-image span {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+
+    /* =====================================================
+       DETAILS SECTION
+    ===================================================== */
+
+    .instructor-content {
+        padding: 50px 45px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+    }
+
+    .small-heading {
+        color: #e63b5c;
+
+        font-size: 13px;
+
+        font-weight: 600;
+
+        text-transform: uppercase;
+
+        letter-spacing: 2px;
+
+        margin-bottom: 8px;
+    }
+
+    .instructor-content h2 {
+        font-family: 'Cormorant Garamond', serif;
+
+        font-size: 48px;
+
+        font-weight: 700;
+
+        color: #333;
+
+        line-height: 1.1;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* =====================================================
+       DETAIL ITEMS
+    ===================================================== */
+
+    .detail-item {
+        display: flex;
+
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 18px 0;
+
+        border-bottom: 1px solid #f0e5e8;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+    }
+
+    .detail-icon {
+        width: 45px;
+        height: 45px;
+
+        border-radius: 50%;
+
+        background: #fff0f3;
+
+        color: #e63b5c;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        flex-shrink: 0;
+
+        font-size: 17px;
+    }
+
+    .detail-text {
+        flex: 1;
+    }
+
+    .detail-text span {
+        display: block;
+
+        color: #888;
+
+        font-size: 12px;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1px;
+
+        margin-bottom: 2px;
+    }
+
+    .detail-text strong {
+        display: block;
+
+        color: #333;
+
+        font-size: 16px;
+
+        font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ABOUT INSTRUCTOR
+    ===================================================== */
+
+    .about-box {
+        margin-top: 25px;
+
+        padding: 20px;
+
+        background: #fff7f9;
+
+        border-left: 4px solid #e63b5c;
+
+        border-radius: 10px;
+    }
+
+    .about-box h3 {
+        font-family: 'Cormorant Garamond', serif;
+
+        font-size: 25px;
+
+        color: #333;
+
+        margin-bottom: 5px;
+    }
+
+    .about-box p {
+        color: #777;
+
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    /* =====================================================
+       ACTION BUTTON
+    ===================================================== */
+
+    .action-buttons {
+        margin-top: 30px;
+
+        display: flex;
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 8px;
+
+        padding: 13px 22px;
+
+        border-radius: 10px;
+
+        text-decoration: none;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        transition: 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #e63b5c;
+        color: #ffffff;
+
+        box-shadow:
+            0 5px 15px rgba(230, 59, 92, 0.20);
+    }
+
+    .btn-primary:hover {
+        background: #c92f4d;
+
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        background: #ffffff;
+
+        color: #e63b5c;
+
+        border: 1px solid #e63b5c;
+    }
+
+    .btn-secondary:hover {
+        background: #e63b5c;
+        color: #ffffff;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    footer {
+        background: #222222;
+
+        color: #ffffff;
+
+        padding: 35px 8%;
+
+        text-align: center;
+    }
+
+    footer h3 {
+        font-family: 'Cormorant Garamond', serif;
+
+        color: #ff4d6d;
+
+        font-size: 28px;
+
+        margin-bottom: 8px;
+    }
+
+    footer p {
+        color: #bbbbbb;
+
+        font-size: 13px;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE - 850px
+    ===================================================== */
+
+    @media (max-width: 850px) {
+
+        .navbar {
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 28px;
+        }
+
+        .nav-links {
+            gap: 15px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+        }
+
+        .instructor-detail-card {
+            grid-template-columns: 1fr;
+        }
+
+        .instructor-image {
+            min-height: auto;
+        }
+
+        .instructor-content {
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            font-size: 45px;
+        }
+    }
+
+
+    /* =====================================================
+       RESPONSIVE - 550px
+    ===================================================== */
+
+    @media (max-width: 550px) {
+
+        .navbar {
+            flex-direction: column;
+
+            gap: 15px;
+
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 26px;
+        }
+
+        .nav-links {
+            flex-wrap: wrap;
+
+            justify-content: center;
+
+            gap: 12px;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+        }
+
+        .hero {
+            min-height: 240px;
+
+            padding: 45px 15px;
+        }
+
+        .hero-content h1 {
+            font-size: 40px;
+        }
+
+        .hero-content p {
+            font-size: 13px;
+        }
+
+        .section {
+            padding: 45px 5%;
+        }
+
+        .instructor-image {
+            padding: 20px;
+        }
+
+        .instructor-image img,
+        .default-image {
+            height: 350px;
+        }
+
+        .instructor-content {
+            padding: 30px 25px;
+        }
+
+        .instructor-content h2 {
+            font-size: 38px;
+        }
+
+        .detail-item {
+            padding: 15px 0;
+        }
+
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        footer {
+            padding: 30px 5%;
+        }
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Rhythm <span>Dance Academy</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="{% url 'course_list' %}">
+            Courses
+        </a>
+
+        <a href="{% url 'instructor_list' %}">
+            Instructors
+        </a>
+
+        <a href="{% url 'contact_admin' %}">
+            Contact
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Instructor Profile
+        </h1>
+
+        <p>
+            Meet the talented instructor at Rhythm Dance Academy
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main>
+
+    <section class="section">
+
+        <div class="container">
+
+
+            <!-- BACK BUTTON -->
+
+            <div class="back-wrapper">
+
+                <a
+                    href="{% url 'instructor_list' %}"
+                    class="back-btn">
+
+                    <i class="fas fa-arrow-left"></i>
+
+                    Back to Instructors
+
+                </a>
+
+            </div>
+
+
+            <!-- =================================================
+                 INSTRUCTOR DETAIL CARD
+            ================================================= -->
+
+            <div class="instructor-detail-card">
+
+
+                <!-- IMAGE -->
+
+                <div class="instructor-image">
+
+                    {% if instructor.image %}
+
+                        <img
+                            src="{{ instructor.image.url }}"
+                            alt="{{ instructor.name }}"
+                        >
+
+                    {% else %}
+
+                        <div class="default-image">
+
+                            <i class="fas fa-user-tie"></i>
+
+                            <span>
+                                Dance Instructor
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="instructor-content">
+
+                    <div class="small-heading">
+                        Dance Instructor
+                    </div>
+
+
+                    <h2>
+                        {{ instructor.name }}
+                    </h2>
+
+
+                    <!-- SPECIALIZATION -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+
+                            <i class="fas fa-music"></i>
+
+                        </div>
+
+                        <div class="detail-text">
+
+                            <span>
+                                Specialization
+                            </span>
+
+                            <strong>
+                                {{ instructor.specialization }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPERIENCE -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+
+                            <i class="fas fa-award"></i>
+
+                        </div>
+
+                        <div class="detail-text">
+
+                            <span>
+                                Experience
+                            </span>
+
+                            <strong>
+
+                                {% if instructor.experience %}
+                                    {{ instructor.experience }} Years
+                                {% else %}
+                                    Experience details not available
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INSTRUCTOR ID -->
+
+                    <div class="detail-item">
+
+                        <div class="detail-icon">
+
+                            <i class="fas fa-id-badge"></i>
+
+                        </div>
+
+                        <div class="detail-text">
+
+                            <span>
+                                Instructor ID
+                            </span>
+
+                            <strong>
+                                #{{ instructor.id }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ABOUT -->
+
+                    <div class="about-box">
+
+                        <h3>
+                            About the Instructor
+                        </h3>
+
+                        <p>
+                            {{ instructor.name }} is a dedicated
+                            dance instructor specializing in
+                            {{ instructor.specialization }}.
+                            With
+
+                            {% if instructor.experience %}
+                                {{ instructor.experience }} years
+                            {% else %}
+                                professional
+                            {% endif %}
+
+                            of experience, the instructor helps
+                            students develop their dance skills,
+                            confidence and passion for performance.
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="action-buttons">
+
+                        <a
+                            href="{% url 'classes' %}"
+                            class="btn btn-secondary">
+
+                            <i class="fas fa-users"></i>
+
+                            All Instructors
+
+                        </a>
+
+                        <a
+                            href="{% url 'contact_admin' %}"
+                            class="btn btn-primary">
+
+                            <i class="fas fa-envelope"></i>
+
+                            Contact Academy
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h3>
+        Rhythm Dance Academy
+    </h3>
+
+    <p>
+        Where passion meets rhythm and every movement
+        tells a story.
+    </p>
+
+    <p style="margin-top: 10px;">
+        © 2026 Rhythm Dance Academy.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

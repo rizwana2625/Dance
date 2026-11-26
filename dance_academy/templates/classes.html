@@ -1,0 +1,791 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Classes | Rhythm Dance Academy</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #fff8fa;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            width: 92%;
+            min-height: 80px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ff4d6d;
+            line-height: 1;
+        }
+
+        .logo span {
+            display: block;
+            color: #333;
+            font-family: "Poppins", sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4d6d;
+        }
+
+        /* COMMON SECTION HEADING */
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 45px;
+            color: #e63b5c;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .title-line {
+            width: 70px;
+            height: 4px;
+            background: #ff4d6d;
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        /* CLASSES */
+
+        .classes-section {
+            padding: 70px 6%;
+        }
+
+        .classes-grid,
+        .instructors-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .course-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+            transition: .3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.14);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            background: #ffe5eb;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+
+        .course-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .course-content h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 29px;
+            color: #e63b5c;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 70px;
+            margin-bottom: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .course-info {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+
+        .course-info p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .course-info i {
+            width: 22px;
+            color: #ff4d6d;
+        }
+
+        .price {
+            font-size: 25px;
+            font-weight: 700;
+            color: #e63b5c;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 10px;
+            border-radius: 25px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .details-btn {
+            color: #ff4d6d;
+            border: 2px solid #ff4d6d;
+            background: #fff;
+        }
+
+        .details-btn:hover {
+            background: #ff4d6d;
+            color: #fff;
+        }
+
+        .enroll-btn {
+            color: #fff;
+            background: #ff4d6d;
+            border: 2px solid #ff4d6d;
+        }
+
+        .enroll-btn:hover {
+            background: #e63b5c;
+            border-color: #e63b5c;
+            transform: translateY(-2px);
+        }
+
+        /* EMPTY COURSES */
+
+        .empty-card,
+        .empty-instructor {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: #fff;
+            padding: 60px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+
+        .empty-card i,
+        .empty-instructor i {
+            display: block;
+            font-size: 55px;
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        .empty-card h3,
+        .empty-instructor h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .empty-card p,
+        .empty-instructor p {
+            color: #777;
+            line-height: 1.7;
+        }
+
+        /* INSTRUCTORS */
+
+        .instructors-section {
+            padding: 70px 6%;
+            background: #fff0f4;
+        }
+
+        .instructor-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+            transition: .3s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .instructor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.14);
+        }
+
+        .instructor-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #ffe5eb;
+        }
+
+        .instructor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .instructor-card:hover .instructor-image img {
+            transform: scale(1.05);
+        }
+
+        .instructor-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .instructor-content h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 30px;
+            color: #e63b5c;
+            margin-bottom: 8px;
+        }
+
+        .instructor-specialization {
+            color: #ff4d6d;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .instructor-specialization i {
+            margin-right: 5px;
+        }
+
+        .instructor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .instructor-info p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .instructor-info i {
+            width: 23px;
+            color: #ff4d6d;
+        }
+
+        .instructor-description {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .instructor-btn {
+            display: inline-block;
+            align-self: center;
+            margin-top: auto;
+            padding: 11px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #fff;
+            background: #ff4d6d;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .instructor-btn:hover {
+            background: #e63b5c;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #171717;
+            color: #fff;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        footer h2 {
+            font-family: "Cormorant Garamond", serif;
+            color: #ff4d6d;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 14px;
+            margin: 6px;
+        }
+
+        .footer-social {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: #fff;
+            background: #292929;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .footer-social a:hover {
+            background: #ff4d6d;
+            transform: translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+            .classes-grid,
+            .instructors-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .classes-section,
+            .instructors-section {
+                padding: 50px 5%;
+            }
+
+            .section-heading h2 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .classes-grid,
+            .instructors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 36px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .course-image {
+                height: 220px;
+            }
+
+            .instructor-image {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="navbar">
+
+        <div class="logo">
+            Rhythm
+            <span>Dance Academy</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="{% url 'home1' %}">Home</a>
+            </li>
+
+            <li>
+                <a href="#classes">Classes</a>
+            </li>
+
+            <li>
+                <a href="#instructors">Instructors</a>
+            </li>
+
+
+        </ul>
+
+    </div>
+</header>
+
+
+<!-- ALL CLASSES -->
+
+<section class="classes-section" id="classes">
+
+    <div class="section-heading">
+        <h2>Our Dance Classes</h2>
+        <div class="title-line"></div>
+
+        <p>
+            Learn, practice and perform with
+            Rhythm Dance Academy
+        </p>
+    </div>
+
+    <div class="classes-grid">
+
+        {% for course in courses %}
+
+        <div class="course-card">
+
+            <!-- COURSE IMAGE -->
+
+            <div class="course-image">
+
+                {% if course.image %}
+                    <img src="{{ course.image.url }}"
+                         alt="{{ course.course_name }}">
+                {% else %}
+                    <img src="{% static 'img/default-course.jpg' %}"
+                         alt="Dance Course">
+                {% endif %}
+
+            </div>
+
+            <!-- COURSE DETAILS -->
+
+            <div class="course-content">
+
+                <h3>{{ course.course_name }}</h3>
+
+                {% if course.description %}
+                    <p class="description">
+                        {{ course.description }}
+                    </p>
+                {% else %}
+                    <p class="description">
+                        Learn professional dance techniques
+                        with experienced instructors.
+                    </p>
+                {% endif %}
+
+                <div class="course-info">
+
+                    {% if course.duration %}
+                    <p>
+                        <i class="fa-solid fa-clock"></i>
+                        <strong>Duration:</strong>
+                        {{ course.duration }}
+                    </p>
+                    {% endif %}
+
+                    {% if course.fee != None %}
+                    <p>
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <strong>Course Fee:</strong>
+                        ₹{{ course.fee }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                {% if course.fee != None %}
+                <div class="price">
+                    ₹{{ course.fee }}
+                </div>
+                {% endif %}
+
+                <!-- COURSE BUTTONS -->
+
+                <div class="button-group">
+
+                    <a href="{% url 'course_details' course.id %}"
+                       class="btn details-btn">
+                        <i class="fa-solid fa-eye"></i>
+                        View Details
+                    </a>
+
+                    <!-- CORRECTED ENROLL LINK -->
+                    <a href="{% url 'registration_classes' %}?course_id={{ course.id }}"
+                       class="btn enroll-btn">
+                        <i class="fa-solid fa-user-plus"></i>
+                        Enroll Now
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="empty-card">
+            <i class="fa-solid fa-music"></i>
+            <h3>No Classes Available</h3>
+            <p>
+                Please add courses from the Admin Dashboard.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- INSTRUCTORS -->
+
+<section class="instructors-section" id="instructors">
+
+    <div class="section-heading">
+        <h2>Meet Our Instructors</h2>
+        <div class="title-line"></div>
+
+        <p>
+            Learn from our experienced and passionate
+            dance instructors
+        </p>
+    </div>
+
+    <div class="instructors-grid">
+
+        {% for instructor in instructors %}
+
+        <div class="instructor-card">
+
+            <!-- INSTRUCTOR IMAGE -->
+
+            <div class="instructor-image">
+
+                {% if instructor.image %}
+                    <img src="{{ instructor.image.url }}"
+                         alt="{{ instructor.name }}">
+                {% else %}
+                    <img src="{% static 'img/default-instructor.jpg' %}"
+                         alt="Dance Instructor">
+                {% endif %}
+
+            </div>
+
+            <!-- INSTRUCTOR DETAILS -->
+
+            <div class="instructor-content">
+
+                <h3>{{ instructor.name }}</h3>
+
+                <p class="instructor-specialization">
+                    <i class="fa-solid fa-music"></i>
+
+                    {% if instructor.specialization %}
+                        {{ instructor.specialization }}
+                    {% else %}
+                        Dance Instructor
+                    {% endif %}
+                </p>
+
+                <div class="instructor-info">
+
+                    {% if instructor.experience != None %}
+                    <p>
+                        <i class="fa-solid fa-award"></i>
+                        <strong>Experience:</strong>
+                        {{ instructor.experience }} years
+                    </p>
+                    {% endif %}
+
+                    {% if instructor.email %}
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        {{ instructor.email }}
+                    </p>
+                    {% endif %}
+
+                    {% if instructor.phone %}
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        {{ instructor.phone }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                <p class="instructor-description">
+                    Experienced and passionate dance instructor
+                    dedicated to helping students learn, improve
+                    and perform with confidence.
+                </p>
+
+                <a href="{% url 'instructor_detail' instructor.id %}"
+                   class="instructor-btn">
+                    <i class="fa-solid fa-user"></i>
+                    View Profile
+                </a>
+
+            </div>
+        </div>
+
+        {% empty %}
+
+        <div class="empty-instructor">
+            <i class="fa-solid fa-person-chalkboard"></i>
+            <h3>No Instructors Available</h3>
+            <p>
+                Instructor details will appear here when
+                instructors are added from the Admin Dashboard.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>Rhythm Dance Academy</h2>
+
+    <p>Learn • Perform • Shine</p>
+
+    <p>
+        © 2026 Rhythm Dance Academy.
+        All Rights Reserved.
+    </p>
+
+    <div class="footer-social">
+
+
+
+    </div>
+
+</footer>
+
+</body>
+</html>

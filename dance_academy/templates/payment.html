@@ -1,0 +1,396 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Payment | Rhythm Dance Academy</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .payment-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        /* LEFT */
+
+        .course-section {
+            padding: 45px;
+            background: linear-gradient(
+                135deg,
+                #e63b5c,
+                #ff4d6d
+            );
+            color: white;
+        }
+
+        .academy-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .course-section h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .course-description {
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        .course-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-row i {
+            width: 25px;
+        }
+
+        /* RIGHT */
+
+        .payment-section {
+            padding: 45px;
+        }
+
+        .payment-section h2 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .student-box {
+            background: #fff5f7;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .student-box strong {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .student-box span {
+            color: #777;
+        }
+
+        .fee-box {
+            border: 2px solid #f1d6dc;
+            border-radius: 15px;
+            padding: 22px;
+            margin: 25px 0;
+        }
+
+        .fee-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .total {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 21px;
+            font-weight: 700;
+            color: #e63b5c;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: #e63b5c;
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #c92d4c;
+            transform: translateY(-2px);
+        }
+
+        .secure {
+            text-align: center;
+            margin-top: 18px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .secure i {
+            color: #28a745;
+            margin-right: 5px;
+        }
+
+        @media(max-width: 768px) {
+
+            .payment-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .course-section,
+            .payment-section {
+                padding: 30px;
+            }
+
+            .course-section h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="payment-wrapper">
+
+
+    <!-- COURSE DETAILS -->
+
+    <div class="course-section">
+
+        <div class="academy-icon">
+            <i class="fas fa-music"></i>
+        </div>
+
+        <h1>
+            {{ course.course_name }}
+        </h1>
+
+        <p class="course-description">
+
+            {{ course.description }}
+
+        </p>
+
+
+        <div class="course-info">
+
+            <div class="info-row">
+
+                <i class="fas fa-clock"></i>
+
+                <span>
+                    {{ course.duration }}
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <i class="fas fa-graduation-cap"></i>
+
+                <span>
+                    Professional Dance Training
+                </span>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <i class="fas fa-shield-alt"></i>
+
+                <span>
+                    Secure Online Payment
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- PAYMENT DETAILS -->
+
+    <div class="payment-section">
+
+        <h2>
+            Payment Details
+        </h2>
+
+        <p class="subtitle">
+            Complete your payment to enroll in this course.
+        </p>
+
+
+        <!-- STUDENT -->
+
+        <div class="student-box">
+
+            <strong>
+                Student
+            </strong>
+
+            <span>
+                {{ user.full_name }}
+            </span>
+
+            <br>
+
+            <span>
+                {{ user.email }}
+            </span>
+
+        </div>
+
+
+        <!-- FEE -->
+
+        <div class="fee-box">
+
+            <div class="fee-row">
+
+                <span>
+                    Course
+                </span>
+
+                <strong>
+                    {{ course.course_name }}
+                </strong>
+
+            </div>
+
+
+            <div class="fee-row">
+
+                <span>
+                    Duration
+                </span>
+
+                <span>
+                    {{ course.duration }}
+                </span>
+
+            </div>
+
+
+            <div class="fee-row total">
+
+                <span>
+                    Total Fee
+                </span>
+
+                <span>
+                    ₹{{ fee }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAY BUTTON -->
+
+        <form method="POST"
+              action="{% url 'create_checkout_session' course.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="pay-btn">
+
+                <i class="fas fa-lock"></i>
+
+                Pay ₹{{ fee }}
+
+            </button>
+
+        </form>
+
+
+        <div class="secure">
+
+            <i class="fas fa-check-circle"></i>
+
+            Secure payment powered by Stripe
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

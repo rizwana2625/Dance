@@ -1,0 +1,4146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rhythm Dance Academy</title>
+
+
+    <!-- =====================================================
+         GOOGLE FONTS
+    ====================================================== -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- =====================================================
+         BOOTSTRAP
+    ====================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- =====================================================
+         FONT AWESOME
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <style>
+
+        :root {
+
+            --bg: #fff5f7;
+
+            --primary: #e63b5c;
+
+            --accent: #ff4d6d;
+
+            --dark: #222222;
+
+            --white: #ffffff;
+
+            --light-pink: #fde7ed;
+
+            --muted: #666666;
+
+            --shadow:
+                0 12px 35px rgba(0, 0, 0, 0.07);
+
+        }
+
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        body {
+
+            font-family: "Poppins", sans-serif;
+
+            background: var(--bg);
+
+            color: var(--dark);
+
+            overflow-x: hidden;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+            color: inherit;
+
+        }
+
+
+        img {
+
+            max-width: 100%;
+
+            display: block;
+
+        }
+
+
+        button,
+        input,
+        textarea,
+        select {
+
+            font-family: "Poppins", sans-serif;
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        .header {
+
+            width: 100%;
+
+            min-height: 90px;
+
+            background:
+                rgba(255, 245, 247, 0.98);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 5%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 2px 15px rgba(0, 0, 0, 0.05);
+
+        }
+
+
+        /* =====================================================
+           LOGO
+        ====================================================== */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .logo-dancer {
+
+            width: 50px;
+
+            height: 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: var(--accent);
+
+            font-size: 38px;
+
+        }
+
+
+        .logo-text {
+
+            line-height: 0.85;
+
+        }
+
+
+        .logo-name {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size: 44px;
+
+            font-weight: 700;
+
+            color: var(--primary);
+
+            font-style: italic;
+
+        }
+
+
+        .logo-sub {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 7px;
+
+            letter-spacing: 3px;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            color: #222;
+
+        }
+
+
+        /* =====================================================
+           NAVIGATION
+        ====================================================== */
+
+        .nav {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 28px;
+
+        }
+
+
+        .nav a {
+
+            position: relative;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+
+        }
+
+
+        .nav a:hover,
+        .nav a.active {
+
+            color: var(--primary);
+
+        }
+
+
+        .nav a.active::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 40px;
+
+            height: 3px;
+
+            background: var(--accent);
+
+            left: 50%;
+
+            bottom: -14px;
+
+            transform:
+                translateX(-50%);
+
+            border-radius: 5px;
+
+        }
+
+
+        .join-btn {
+
+            padding: 11px 22px;
+
+            color: white !important;
+
+            background: var(--accent);
+
+            border-radius: 7px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(255, 77, 109, 0.20);
+
+            transition: 0.3s;
+
+        }
+
+
+        .join-btn:hover {
+
+            background: var(--primary);
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        .menu-toggle {
+
+            display: none;
+
+            border: none;
+
+            background: transparent;
+
+            color: var(--primary);
+
+            font-size: 28px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =====================================================
+           HERO
+        ====================================================== */
+
+        .hero {
+
+            min-height: 500px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 76% 45%,
+                    rgba(255, 77, 109, 0.15),
+                    transparent 27%
+                ),
+
+                linear-gradient(
+                    110deg,
+                    #fff5f7 0%,
+                    #fff5f7 45%,
+                    #fde7ed 100%
+                );
+
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 450px;
+
+            height: 450px;
+
+            right: -150px;
+
+            top: -200px;
+
+            background:
+                rgba(255, 77, 109, 0.07);
+
+            border-radius: 50%;
+
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 400px;
+
+            height: 160px;
+
+            left: -140px;
+
+            top: -30px;
+
+            border-radius: 50%;
+
+            border-bottom:
+                24px solid
+                rgba(255, 77, 109, 0.42);
+
+            transform:
+                rotate(-8deg);
+
+        }
+
+
+        .hero-content {
+
+            width: 90%;
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            min-height: 500px;
+
+            display: flex;
+
+            align-items: center;
+
+            position: relative;
+
+            z-index: 5;
+
+        }
+
+
+        .hero-left {
+
+            width: 53%;
+
+            padding:
+                20px 0 40px;
+
+            position: relative;
+
+            z-index: 8;
+
+        }
+
+
+        .welcome {
+
+            color: var(--primary);
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .welcome::after {
+
+            content: "";
+
+            display: block;
+
+            width: 45px;
+
+            height: 3px;
+
+            margin-top: 8px;
+
+            background: var(--primary);
+
+            border-radius: 5px;
+
+        }
+
+
+        .hero-title {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size:
+                clamp(55px, 6vw, 82px);
+
+            line-height: 0.82;
+
+            color: var(--primary);
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+
+        }
+
+
+        .hero-title span {
+
+            display: block;
+
+            color: #191919;
+
+            font-size: 0.40em;
+
+            letter-spacing: 1px;
+
+            margin-top: 16px;
+
+        }
+
+
+        .ornament {
+
+            display: flex;
+
+            align-items: center;
+
+            width: 400px;
+
+            max-width: 100%;
+
+            margin: 20px 0;
+
+            color: var(--accent);
+
+        }
+
+
+        .ornament::before,
+        .ornament::after {
+
+            content: "";
+
+            height: 1px;
+
+            background: var(--accent);
+
+            flex: 1;
+
+        }
+
+
+        .ornament span {
+
+            padding: 0 14px;
+
+            font-size: 20px;
+
+            color: var(--accent);
+
+        }
+
+
+        .hero-text {
+
+            max-width: 520px;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+
+            margin-bottom: 22px;
+
+            color: #333;
+
+        }
+
+
+        .hero-buttons {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+        }
+
+
+        .btn-custom {
+
+            min-width: 170px;
+
+            padding: 13px 20px;
+
+            border:
+                1.5px solid
+                var(--accent);
+
+            border-radius: 6px;
+
+            color: var(--primary);
+
+            background:
+                rgba(255,255,255,0.7);
+
+            font-weight: 600;
+
+            text-align: center;
+
+            transition: 0.3s;
+
+        }
+
+
+        .btn-custom.primary {
+
+            color: white;
+
+            background: var(--accent);
+
+            box-shadow:
+                0 8px 18px
+                rgba(255,77,109,0.20);
+
+        }
+
+
+        .btn-custom:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 8px 18px
+                rgba(0,0,0,0.12);
+
+        }
+
+
+        .btn-custom.primary:hover {
+
+            background: var(--primary);
+
+        }
+
+
+        /* =====================================================
+           HERO DANCER
+        ====================================================== */
+
+        .hero-right {
+
+            position: absolute;
+
+            width: 55%;
+
+            height: 100%;
+
+            right: -4%;
+
+            top: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 6;
+
+        }
+
+
+        .dancer-ring {
+
+            position: absolute;
+
+            width: 380px;
+
+            height: 380px;
+
+            right: 10%;
+
+            top: 55px;
+
+            border:
+                7px solid
+                rgba(255,77,109,0.40);
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,77,109,0.08);
+
+            box-shadow:
+
+                0 0 0 8px
+                rgba(255,77,109,0.05),
+
+                0 0 30px
+                rgba(255,77,109,0.10);
+
+            z-index: 1;
+
+        }
+
+
+        .dancer-image {
+
+            position: absolute;
+
+            width: 500px;
+
+            height: 500px;
+
+            max-width: none;
+
+            right: 0;
+
+            bottom: -10px;
+
+            object-fit: contain;
+
+            object-position: center bottom;
+
+            z-index: 2;
+
+            filter:
+                drop-shadow(
+                    0 15px 20px
+                    rgba(0,0,0,0.12)
+                );
+
+        }
+
+
+        .dots {
+
+            position: absolute;
+
+            right: 1%;
+
+            top: 54%;
+
+            width: 65px;
+
+            height: 110px;
+
+            background-image:
+
+                radial-gradient(
+                    var(--accent) 3px,
+                    transparent 4px
+                );
+
+            background-size: 20px 20px;
+
+            opacity: 0.40;
+
+            z-index: 3;
+
+        }
+
+
+        .small-circle {
+
+            position: absolute;
+
+            width: 11px;
+
+            height: 11px;
+
+            background: var(--accent);
+
+            border-radius: 50%;
+
+            right: 11%;
+
+            top: 22%;
+
+            opacity: 0.5;
+
+            z-index: 3;
+
+        }
+
+
+        /* =====================================================
+           WAVE
+        ====================================================== */
+
+        .wave {
+
+            position: relative;
+
+            margin-top: -55px;
+
+            z-index: 10;
+
+            height: 160px;
+
+            background: var(--accent);
+
+            clip-path:
+                ellipse(
+                    78% 70% at 50% 100%
+                );
+
+        }
+
+
+        /* =====================================================
+           FEATURES
+           MOVED SLIGHTLY UP
+        ====================================================== */
+
+        .features {
+
+            position: relative;
+
+            z-index: 20;
+
+            /*
+                Previous:
+                margin-top: -95px;
+
+                Now:
+                moved 20px higher
+            */
+
+            margin-top: -115px;
+
+            min-height: 150px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding:
+                25px 5% 30px;
+
+            color: white;
+
+        }
+
+
+        .feature {
+
+            min-height: 80px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding:
+                5px 18px;
+
+            border-right:
+                1px solid
+                rgba(255,255,255,0.6);
+
+            transition:
+                transform 0.3s ease;
+
+        }
+
+
+        .feature:last-child {
+
+            border-right: none;
+
+        }
+
+
+        .feature:hover {
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        .feature-icon {
+
+            flex:
+                0 0 58px;
+
+            width: 58px;
+
+            height: 58px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: var(--accent);
+
+            display: grid;
+
+            place-items: center;
+
+            font-size: 23px;
+
+            box-shadow:
+                0 6px 18px
+                rgba(0,0,0,0.12);
+
+            transition: 0.3s;
+
+        }
+
+
+        .feature:hover .feature-icon {
+
+            transform:
+                scale(1.08);
+
+            background:
+                #fff5f7;
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .feature h3 {
+
+            font-size: 14px;
+
+            margin-bottom: 5px;
+
+            font-weight: 700;
+
+            line-height: 1.3;
+
+        }
+
+
+        .feature p {
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            opacity: 0.95;
+
+            margin: 0;
+
+        }
+
+
+        /* =====================================================
+           SECTION HEADER
+        ====================================================== */
+
+        .section-header {
+
+            text-align: center;
+
+            max-width: 750px;
+
+            margin:
+                0 auto 45px;
+
+        }
+
+
+        .section-header .sub-title {
+
+            color:
+                var(--primary);
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .section-header h2 {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size:
+                clamp(40px, 5vw, 58px);
+
+            line-height: 1.05;
+
+            color: #222;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .section-header h2 span {
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .section-header p {
+
+            color:
+                var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* =====================================================
+           ABOUT
+        ====================================================== */
+
+        .about-section {
+
+            padding: 80px 6%;
+
+            background:
+                var(--bg);
+
+        }
+
+
+        .about-container {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        .about-row {
+
+            display: grid;
+
+            grid-template-columns:
+                0.9fr 1.1fr;
+
+            gap: 60px;
+
+            align-items: center;
+
+        }
+
+
+        .about-image-box {
+
+            padding: 9px;
+
+            border:
+                1px solid
+                rgba(230,59,92,0.20);
+
+            border-radius: 15px;
+
+            background: white;
+
+            box-shadow:
+                0 15px 40px
+                rgba(230,59,92,0.10);
+
+        }
+
+
+        .about-image-box img {
+
+            width: 100%;
+
+            height: 430px;
+
+            object-fit: cover;
+
+            border-radius: 10px;
+
+        }
+
+
+        .about-content .sub-title {
+
+            color:
+                var(--primary);
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .about-title {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size:
+                clamp(40px, 5vw, 60px);
+
+            line-height: 1.05;
+
+            margin-bottom: 20px;
+
+            color: #222;
+
+        }
+
+
+        .about-title strong {
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .about-content p {
+
+            color: #555;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .learn-btn {
+
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 13px 28px;
+
+            color: white;
+
+            background:
+                var(--accent);
+
+            border-radius: 30px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 8px 20px
+                rgba(255,77,109,0.20);
+
+        }
+
+
+        .learn-btn:hover {
+
+            background:
+                var(--primary);
+
+            transform:
+                translateY(-3px);
+
+        }
+
+
+        /* =====================================================
+           FACILITIES
+        ====================================================== */
+
+        .facility-section {
+
+            padding: 80px 6%;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #fff5f7,
+                    #fde7ed
+                );
+
+        }
+
+
+        .facility-container {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        .facility-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .facility-card {
+
+            background: white;
+
+            padding: 28px 20px;
+
+            min-height: 195px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            border:
+                1px solid
+                rgba(230,59,92,0.10);
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.05);
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+
+        }
+
+
+        .facility-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(255,77,109,0.16);
+
+        }
+
+
+        .facility-card i {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            background:
+                var(--light-pink);
+
+            color:
+                var(--accent);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin:
+                0 auto 18px;
+
+            font-size: 26px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .facility-card:hover i {
+
+            background:
+                var(--accent);
+
+            color: white;
+
+            transform:
+                rotate(5deg);
+
+        }
+
+
+        .facility-card h5 {
+
+            font-size: 16px;
+
+            margin-bottom: 8px;
+
+            color: #333;
+
+        }
+
+
+        .facility-card p {
+
+            color: #777;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================================
+           INSTRUCTORS
+        ====================================================== */
+
+        .instructors-section {
+
+            padding: 80px 6%;
+
+            background: white;
+
+        }
+
+
+        .instructor-grid {
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+        }
+
+
+        .instructor-card {
+
+            background: #fff;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,0,0,0.07);
+
+            border:
+                1px solid #f2dfe4;
+
+            transition: 0.3s;
+
+        }
+
+
+        .instructor-card:hover {
+
+            transform:
+                translateY(-7px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(255,77,109,0.14);
+
+        }
+
+
+        .instructor-image {
+
+            height: 280px;
+
+            background:
+                var(--light-pink);
+
+            overflow: hidden;
+
+        }
+
+
+        .instructor-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        .instructor-content {
+
+            padding: 20px;
+
+        }
+
+
+        .instructor-content h3 {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size: 28px;
+
+            color:
+                var(--primary);
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .instructor-content p {
+
+            color: #777;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           CONTACT
+        ====================================================== */
+
+        .contact-section {
+
+            padding: 80px 6%;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #fff5f7,
+                    #fde7ed
+                );
+
+        }
+
+
+        .contact-container {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+        }
+
+
+        .contact-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                0.85fr 1.15fr;
+
+            gap: 35px;
+
+            align-items: stretch;
+
+        }
+
+
+        .contact-info {
+
+            background:
+                var(--accent);
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            color: white;
+
+            box-shadow:
+                0 15px 35px
+                rgba(255,77,109,0.18);
+
+        }
+
+
+        .contact-info h3 {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size: 38px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .contact-info > p {
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            opacity: 0.95;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .contact-item {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 15px;
+
+            padding: 15px 0;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.25);
+
+        }
+
+
+        .contact-item:last-child {
+
+            border-bottom: none;
+
+        }
+
+
+        .contact-item-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            flex: 0 0 45px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color:
+                var(--accent);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 17px;
+
+        }
+
+
+        .contact-item h4 {
+
+            font-size: 13px;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .contact-item p {
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+            opacity: 0.95;
+
+            margin: 0;
+
+        }
+
+
+        /* =====================================================
+           CONTACT FORM
+        ====================================================== */
+
+        .contact-form {
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.07);
+
+        }
+
+
+        .contact-form h3 {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size: 38px;
+
+            color: #222;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 16px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 16px;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #444;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .form-group input,
+        .form-group textarea {
+
+            width: 100%;
+
+            padding: 12px 14px;
+
+            border:
+                1px solid
+                #ead6dc;
+
+            border-radius: 7px;
+
+            background: #fffafd;
+
+            color: #333;
+
+            font-size: 13px;
+
+            outline: none;
+
+            transition: 0.3s;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+
+            border-color:
+                var(--accent);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(255,77,109,0.10);
+
+        }
+
+
+        .form-group textarea {
+
+            min-height: 120px;
+
+            resize: vertical;
+
+        }
+
+
+        .send-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 7px;
+
+            background:
+                var(--accent);
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .send-btn:hover {
+
+            background:
+                var(--primary);
+
+            transform:
+                translateY(-2px);
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        .footer {
+
+            background:
+                #241820;
+
+            color: white;
+
+            padding-top: 60px;
+
+            padding-bottom: 50px;
+
+        }
+
+
+        .footer-logo-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                var(--accent);
+
+            color: white;
+
+            font-size: 26px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(255,77,109,0.30);
+
+        }
+
+
+        .footer h4 {
+
+            font-family:
+                "Cormorant Garamond",
+                serif;
+
+            font-size: 26px;
+
+        }
+
+
+        .footer .text-primary {
+
+            color:
+                var(--accent) !important;
+
+        }
+
+
+        .footer-item p {
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .footer-item .btn-lg-square {
+
+            width: 42px;
+
+            height: 42px;
+
+            padding: 0;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                var(--accent);
+
+            border: none;
+
+            transition: 0.3s;
+
+        }
+
+
+        .footer-item .btn-lg-square:hover {
+
+            background:
+                var(--primary);
+
+            transform:
+                translateY(-4px);
+
+        }
+
+
+        .footer-link {
+
+            color:
+                rgba(255,255,255,0.65);
+
+            font-size: 13px;
+
+            margin-bottom: 11px;
+
+            transition: 0.3s;
+
+        }
+
+
+        .footer-link:hover {
+
+            color:
+                var(--accent);
+
+            padding-left: 5px;
+
+        }
+
+
+        .newsletter-input {
+
+            background:
+                rgba(255,255,255,0.08) !important;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12) !important;
+
+            color: white !important;
+
+            height: 50px;
+
+        }
+
+
+        .newsletter-input::placeholder {
+
+            color:
+                rgba(255,255,255,0.55);
+
+        }
+
+
+        .newsletter-btn {
+
+            background:
+                var(--accent);
+
+            color: white;
+
+            border: none;
+
+            font-weight: 600;
+
+            padding:
+                8px 16px;
+
+        }
+
+
+        .newsletter-btn:hover {
+
+            background:
+                var(--primary);
+
+            color: white;
+
+        }
+
+
+        /* =====================================================
+           COPYRIGHT
+        ====================================================== */
+
+        .copyright {
+
+            background:
+                #171015;
+
+            color: white;
+
+        }
+
+
+        .copyright a {
+
+            color:
+                var(--accent) !important;
+
+            transition: 0.3s;
+
+        }
+
+
+        .copyright a:hover {
+
+            color: white !important;
+
+        }
+
+
+        .copyright p,
+        .copyright span {
+
+            font-size: 12px;
+
+        }
+
+
+        /* =====================================================
+           BACK TO TOP
+        ====================================================== */
+
+        .back-top {
+
+            position: fixed;
+
+            right: 22px;
+
+            bottom: 22px;
+
+            width: 43px;
+
+            height: 43px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                var(--accent);
+
+            color: white;
+
+            border-radius: 50%;
+
+            z-index: 999;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 8px 20px
+                rgba(255,77,109,0.25);
+
+        }
+
+
+        .back-top.show {
+
+            opacity: 1;
+
+            visibility: visible;
+
+        }
+
+
+        /* =====================================================
+           TABLET
+        ====================================================== */
+
+        @media (max-width: 1100px) {
+
+            .header {
+
+                padding: 0 4%;
+
+            }
+
+
+            .nav {
+
+                gap: 17px;
+
+            }
+
+
+            .hero-left {
+
+                width: 58%;
+
+            }
+
+
+            .dancer-image {
+
+                width: 450px;
+
+                height: 450px;
+
+                right: -8%;
+
+            }
+
+
+            .dancer-ring {
+
+                width: 350px;
+
+                height: 350px;
+
+                right: 0;
+
+            }
+
+
+            .about-row {
+
+                gap: 40px;
+
+            }
+
+
+            .facility-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+
+            .features {
+
+                margin-top: -110px;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           MOBILE NAVIGATION
+        ====================================================== */
+
+        @media (max-width: 900px) {
+
+            .header {
+
+                min-height: 80px;
+
+            }
+
+
+            .logo-name {
+
+                font-size: 40px;
+
+            }
+
+
+            .logo-sub {
+
+                font-size: 10px;
+
+                letter-spacing: 3px;
+
+            }
+
+
+            .logo-dancer {
+
+                font-size: 35px;
+
+            }
+
+
+            .menu-toggle {
+
+                display: block;
+
+            }
+
+
+            .nav {
+
+                display: none;
+
+                position: absolute;
+
+                top: 80px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: white;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: 18px;
+
+                padding: 22px;
+
+                box-shadow:
+                    0 8px 20px
+                    rgba(0,0,0,0.08);
+
+            }
+
+
+            .nav.show {
+
+                display: flex;
+
+            }
+
+
+            .nav a.active::after {
+
+                display: none;
+
+            }
+
+
+            .join-btn {
+
+                width: 160px;
+
+                text-align: center;
+
+            }
+
+
+            /* HERO */
+
+            .hero {
+
+                min-height: 720px;
+
+            }
+
+
+            .hero-content {
+
+                min-height: 720px;
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding-top: 45px;
+
+            }
+
+
+            .hero-left {
+
+                width: 100%;
+
+                padding-bottom: 15px;
+
+            }
+
+
+            .hero-title {
+
+                font-size: 62px;
+
+            }
+
+
+            /* DANCER */
+
+            .hero-right {
+
+                width: 100%;
+
+                height: 380px;
+
+                right: 0;
+
+                top: 360px;
+
+            }
+
+
+            .dancer-ring {
+
+                width: 320px;
+
+                height: 320px;
+
+                right: 16%;
+
+                top: 20px;
+
+            }
+
+
+            .dancer-image {
+
+                width: 430px;
+
+                height: 430px;
+
+                right: -3%;
+
+                bottom: -5px;
+
+            }
+
+
+            /* FEATURES */
+
+            .features {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+                margin-top: -105px;
+
+            }
+
+
+            .feature:nth-child(2) {
+
+                border-right: none;
+
+            }
+
+
+            /* ABOUT */
+
+            .about-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+
+            }
+
+
+            .about-image-box {
+
+                max-width: 650px;
+
+                margin: auto;
+
+            }
+
+
+            .about-image-box img {
+
+                height: 400px;
+
+            }
+
+
+            /* CONTACT */
+
+            .contact-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            /* FOOTER */
+
+            .footer {
+
+                text-align: center;
+
+            }
+
+
+            .footer .d-flex {
+
+                justify-content: center;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+        ====================================================== */
+
+        @media (max-width: 600px) {
+
+            .header {
+
+                padding: 0 18px;
+
+            }
+
+
+            .logo-name {
+
+                font-size: 32px;
+
+            }
+
+
+            .logo-sub {
+
+                font-size: 8px;
+
+                letter-spacing: 2px;
+
+            }
+
+
+            .logo-dancer {
+
+                display: none;
+
+            }
+
+
+            /* HERO */
+
+            .hero {
+
+                min-height: 750px;
+
+            }
+
+
+            .hero-content {
+
+                width: 88%;
+
+                min-height: 750px;
+
+                padding-top: 40px;
+
+            }
+
+
+            .welcome {
+
+                font-size: 14px;
+
+                margin-bottom: 17px;
+
+            }
+
+
+            .hero-title {
+
+                font-size: 52px;
+
+                letter-spacing: 1px;
+
+            }
+
+
+            .hero-title span {
+
+                font-size: 0.55em;
+
+                margin-top: 14px;
+
+            }
+
+
+            .ornament {
+
+                margin: 18px 0;
+
+            }
+
+
+            .hero-text {
+
+                font-size: 13px;
+
+                line-height: 1.6;
+
+                margin-bottom: 22px;
+
+            }
+
+
+            /* BUTTONS */
+
+            .hero-buttons {
+
+                flex-direction: column;
+
+                width: 100%;
+
+                gap: 9px;
+
+            }
+
+
+            .btn-custom {
+
+                width: 100%;
+
+                min-width: 0;
+
+                padding: 13px;
+
+            }
+
+
+            /* DANCER */
+
+            .hero-right {
+
+                top: 390px;
+
+                height: 350px;
+
+            }
+
+
+            .dancer-ring {
+
+                width: 250px;
+
+                height: 250px;
+
+                right: 10%;
+
+                top: 20px;
+
+            }
+
+
+            .dancer-image {
+
+                width: 340px;
+
+                height: 340px;
+
+                right: -9%;
+
+                bottom: 0;
+
+            }
+
+
+            .dots {
+
+                right: 1%;
+
+                top: 45%;
+
+                width: 50px;
+
+                height: 90px;
+
+                background-size: 15px 15px;
+
+            }
+
+
+            /* WAVE */
+
+            .wave {
+
+                height: 140px;
+
+                margin-top: -30px;
+
+            }
+
+
+            /* FEATURES */
+
+            .features {
+
+                grid-template-columns: 1fr;
+
+                margin-top: -95px;
+
+                padding:
+                    20px 8% 25px;
+
+            }
+
+
+            .feature,
+            .feature:nth-child(2) {
+
+                border-right: none;
+
+                border-bottom:
+                    1px solid
+                    rgba(255,255,255,0.45);
+
+                padding:
+                    15px 0;
+
+            }
+
+
+            .feature:last-child {
+
+                border-bottom: none;
+
+            }
+
+
+            /* SECTIONS */
+
+            .about-section,
+            .facility-section,
+            .instructors-section,
+            .contact-section {
+
+                padding:
+                    60px 6%;
+
+            }
+
+
+            /* ABOUT */
+
+            .about-image-box img {
+
+                height: 310px;
+
+            }
+
+
+            .about-title {
+
+                font-size: 42px;
+
+            }
+
+
+            .about-content p {
+
+                font-size: 13px;
+
+            }
+
+
+            /* FACILITIES */
+
+            .facility-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            /* INSTRUCTORS */
+
+            .instructor-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            /* CONTACT */
+
+            .contact-info,
+            .contact-form {
+
+                padding:
+                    25px 20px;
+
+            }
+
+
+            .contact-info h3,
+            .contact-form h3 {
+
+                font-size: 33px;
+
+            }
+
+
+            .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+            }
+
+
+            /* FOOTER */
+
+            .footer {
+
+                padding:
+                    45px 20px;
+
+            }
+
+
+            .copyright {
+
+                text-align: center;
+
+            }
+
+
+            .copyright .text-md-end,
+            .copyright .text-md-start {
+
+                text-align:
+                    center !important;
+
+            }
+
+
+            .footer-logo-icon {
+
+                margin-left: auto;
+
+                margin-right: auto;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="header">
+
+    <a href="/" class="logo">
+
+        <div class="logo-dancer">
+
+            <i class="fa-solid fa-person-dress"></i>
+
+        </div>
+
+        <div class="logo-text">
+
+            <div class="logo-name">
+                Rhythm
+            </div>
+
+            <span class="logo-sub">
+                DANCE ACADEMY
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <button
+        class="menu-toggle"
+        onclick="toggleMenu()"
+        aria-label="Open menu">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+    <nav class="nav" id="nav">
+
+        <a href="#home"
+           class="active">
+            HOME
+        </a>
+
+        <a href="#about">
+            ABOUT
+        </a>
+
+        <a href="#facilities">
+            FACILITIES
+        </a>
+
+
+
+        <a href="#contact">
+            CONTACT
+        </a>
+
+        <a href="/login/"
+           class="join-btn">
+
+            LOGIN
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main id="home">
+
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+
+        <div class="hero-left">
+
+            <div class="welcome">
+                WELCOME TO
+            </div>
+
+
+            <h1 class="hero-title">
+
+                RHYTHM
+
+                <span>
+                    DANCE ACADEMY
+                </span>
+
+            </h1>
+
+
+            <div class="ornament">
+
+                <span>✦</span>
+
+            </div>
+
+
+            <p class="hero-text">
+
+                Where passion meets performance.
+
+                <br>
+
+                Explore the art of dance with expert
+                guidance, discipline and joy.
+                Join us and let your rhythm shine!
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+
+
+                <a
+                    href="/user/"
+                    class="btn-custom">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    &nbsp;
+
+                    STUDENT REGISTER
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DANCER -->
+
+        <div class="hero-right">
+
+            <div class="dancer-ringzz"></div>
+
+            <div class="small-circle"></div>
+
+            <img
+                src="{% static 'img/dance-class-website-template' %}"
+                class="dancer-image"
+                alt="Bharatanatyam dancer">
+
+            <div class="dots"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WAVE
+====================================================== -->
+
+<div class="wave"></div>
+
+
+
+<!-- =====================================================
+     FEATURES
+====================================================== -->
+
+<section class="features">
+
+
+    <!-- FEATURE 1 -->
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-star"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                EXPERT INSTRUCTORS
+            </h3>
+
+            <p>
+                Learn from experienced
+                and passionate teachers.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FEATURE 2 -->
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-music"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                VARIETY OF STYLES
+            </h3>
+
+            <p>
+                Bharatanatyam, Kathak,
+                Mohiniyattam and more.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FEATURE 3 -->
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                ALL AGE GROUPS
+            </h3>
+
+            <p>
+                Classes for kids,
+                teens and adults.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FEATURE 4 -->
+
+    <div class="feature">
+
+        <div class="feature-icon">
+
+            <i class="fa-solid fa-trophy"></i>
+
+        </div>
+
+        <div>
+
+            <h3>
+                STAGE OPPORTUNITIES
+            </h3>
+
+            <p>
+                Showcase your talent
+                in events and performances.
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+====================================================== -->
+
+<section
+    class="about-section"
+    id="about">
+
+    <div class="about-container">
+
+        <div class="about-row">
+
+
+            <div>
+
+                <div class="about-image-box">
+
+                    <img
+                        src="{% static 'img/about-2.png' %}"
+                        alt="Rhythm Dance Academy">
+
+                </div>
+
+            </div>
+
+
+
+            <div class="about-content">
+
+                <h4 class="sub-title">
+
+                    ABOUT THE DANCE SCHOOL
+
+                </h4>
+
+
+                <h2 class="about-title">
+
+                    <strong>Rhythm</strong>,
+                    Where Passion
+                    Becomes Performance
+
+                </h2>
+
+
+                <p>
+
+                    Rhythm Dance Academy is a place where
+                    tradition, creativity and passion come
+                    together. We provide professional dance
+                    training in a friendly and inspiring
+                    environment.
+
+                </p>
+
+
+                <p>
+
+                    Our experienced instructors help students
+                    develop strong technique, graceful
+                    movements, confidence and stage presence
+                    while enjoying the beauty of dance.
+
+                </p>
+
+
+                <a
+                    href="#contact"
+                    class="learn-btn">
+
+                    Learn More
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FACILITIES
+====================================================== -->
+
+<section
+    class="facility-section"
+    id="facilities">
+
+    <div class="facility-container">
+
+
+        <div class="section-header">
+
+            <div class="sub-title">
+                PREMIUM AMENITIES
+            </div>
+
+            <h2>
+
+                Facilities in Our
+                <span>Dance Academy</span>
+
+            </h2>
+
+            <p>
+
+                World-class infrastructure designed
+                to inspire creativity and elevate
+                your dance journey.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="facility-grid">
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-building"></i>
+
+                <h5>
+                    Dance Practice Hall
+                </h5>
+
+                <p>
+                    Spacious sprung floors with
+                    premium acoustics.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-chalkboard"></i>
+
+                <h5>
+                    Mirrors & Sound System
+                </h5>
+
+                <p>
+                    Floor-to-ceiling mirrors and
+                    professional audio system.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-tshirt"></i>
+
+                <h5>
+                    Changing Rooms
+                </h5>
+
+                <p>
+                    Comfortable changing areas
+                    with secure lockers.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-laptop"></i>
+
+                <h5>
+                    Online Class Support
+                </h5>
+
+                <p>
+                    Hybrid learning with live
+                    streaming setup.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-mask"></i>
+
+                <h5>
+                    Costume & Makeup Room
+                </h5>
+
+                <p>
+                    Professional vanity stations
+                    and wardrobe facilities.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-theater-masks"></i>
+
+                <h5>
+                    Performance Stage
+                </h5>
+
+                <p>
+                    In-house performance area
+                    with professional lighting.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-certificate"></i>
+
+                <h5>
+                    Certificate Courses
+                </h5>
+
+                <p>
+                    Structured certification programs
+                    for dedicated dancers.
+                </p>
+
+            </div>
+
+
+            <div class="facility-card">
+
+                <i class="fas fa-users"></i>
+
+                <h5>
+                    Expert Trainers
+                </h5>
+
+                <p>
+                    Experienced and passionate
+                    dance faculty.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+     CONTACT
+====================================================== -->
+
+<section
+    class="contact-section"
+    id="contact">
+
+    <div class="contact-container">
+
+
+        <div class="section-header">
+
+            <div class="sub-title">
+                GET IN TOUCH
+            </div>
+
+            <h2>
+                Contact <span>Us</span>
+            </h2>
+
+        </div>
+
+
+        {% if messages %}
+
+            <div class="container mb-4">
+
+                {% for message in messages %}
+
+                    <div
+                        class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                        role="alert">
+
+                        {{ message }}
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <div class="contact-grid">
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="contact-info">
+
+                <h3>
+                    Let's Connect
+                </h3>
+
+                <p>
+
+                    Have questions about our dance classes,
+                    schedules, fees or registration?
+                    Send us a message and our team will get
+                    back to you soon.
+
+                </p>
+
+
+
+                <div class="contact-item">
+
+                    <div class="contact-item-icon">
+
+                        <i class="fas fa-location-dot"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Our Academy
+                        </h4>
+
+                        <p>
+
+                            Rhythm Dance Academy
+                            <br>
+                            Kerala, India
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="contact-item">
+
+                    <div class="contact-item-icon">
+
+                        <i class="fas fa-phone"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Phone
+                        </h4>
+
+                        <p>
+                            +91 98765 43210
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="contact-item">
+
+                    <div class="contact-item-icon">
+
+                        <i class="fas fa-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Email
+                        </h4>
+
+                        <p>
+                            rhythmdanceacademy@gmail.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="contact-item">
+
+                    <div class="contact-item-icon">
+
+                        <i class="fas fa-clock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <h4>
+                            Working Hours
+                        </h4>
+
+                        <p>
+
+                            Monday - Saturday
+                            <br>
+                            9:00 AM - 7:00 PM
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-form">
+
+                <h3>
+                    Send Us a Message
+                </h3>
+
+
+                <form
+                    method="POST"
+                   action="{% url 'contact_admin' %}" autocomplete="on">
+
+                    {% csrf_token %}
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-group">
+
+                            <label for="formName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                id="formName"
+                                placeholder="Enter your full name"
+                                maxlength="100"
+                                autocomplete="name"
+                                required>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="formEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                id="formEmail"
+                                placeholder="Enter your email address"
+                                maxlength="150"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="formPhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="contact_no"
+                            id="formPhone"
+                            placeholder="Enter your phone number"
+                            maxlength="15"
+                            autocomplete="tel"
+                            required>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="formMessage">
+                            Your Message
+                        </label>
+
+                        <textarea
+                            name="message"
+                            id="formMessage"
+                            placeholder="Write your message here..."
+                            required></textarea>
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="send-btn">
+
+                        <i class="fas fa-paper-plane"></i>
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+
+    <div class="container-fluid footer py-5">
+
+        <div class="container py-5">
+
+            <div class="row g-5">
+
+
+                <!-- ABOUT -->
+
+                <div
+                    class="col-md-6 col-lg-6 col-xl-3">
+
+                    <div class="footer-item">
+
+
+                        <div
+                            class="footer-logo-icon mb-3">
+
+                            <i class="fas fa-music"></i>
+
+                        </div>
+
+
+                        <h4
+                            class="text-primary mb-4">
+
+                            Rhythm Dance Academy
+
+                        </h4>
+
+
+                        <p
+                            class="text-white-50 mb-3">
+
+                            Experience the elegance of
+                            dance at Rhythm Dance Academy.
+                            Where passion meets perfection
+                            in a beautiful and inspiring
+                            atmosphere.
+
+                        </p>
+
+
+                        
+                    </div>
+
+                </div>
+
+
+
+                <!-- ADDRESS -->
+
+                <div
+                    class="col-md-6 col-lg-6 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h4 class="text-white mb-4">
+                            Address
+                        </h4>
+
+
+                        <div
+                            class="d-flex align-items-center mb-3">
+
+                            <a
+                                class="btn btn-lg-square rounded-circle mx-2"
+                                href="#contact">
+
+                                <i
+                                    class="fas fa-map-marker-alt text-white">
+                                </i>
+
+                            </a>
+
+                            <div
+                                class="text-white-50 ms-2">
+
+                                Rhythm Dance Academy
+                                <br>
+                                Kerala, India
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="d-flex align-items-center mb-3">
+
+                            <a
+                                class="btn btn-lg-square rounded-circle mx-2"
+                                href="tel:+919876543210">
+
+                                <i
+                                    class="fa fa-phone-alt text-white">
+                                </i>
+
+                            </a>
+
+                            <div
+                                class="text-white-50 ms-2">
+
+                                +91 98765 43210
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div
+                            class="d-flex align-items-center">
+
+                            <a
+                                class="btn btn-lg-square rounded-circle mx-2"
+                                href="mailto:rhythmdanceacademy@gmail.com">
+
+                                <i
+                                    class="fas fa-envelope text-white">
+                                </i>
+
+                            </a>
+
+                            <div
+                                class="text-white-50 ms-2">
+
+                                rhythmdanceacademy@gmail.com
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- QUICK LINKS -->
+
+                <div
+                    class="col-md-6 col-lg-6 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h4 class="text-white mb-4">
+                            Quick Links
+                        </h4>
+
+
+                        <a
+                            href="#about"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            About Us
+
+                        </a>
+
+
+                        <a
+                            href="#facilities"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            Our Facilities
+
+                        </a>
+
+
+                        <a
+                            href="#instructors"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            Our Team
+
+                        </a>
+
+
+                        <a
+                            href="#contact"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            Contact Us
+
+                        </a>
+
+
+                        <a
+                            href="/login/"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            Student Login
+
+                        </a>
+
+
+                        <a
+                            href="/user/"
+                            class="footer-link d-block">
+
+                            <i
+                                class="fas fa-angle-right me-2">
+                            </i>
+
+                            Student Registration
+
+                        </a>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NEWSLETTER -->
+
+                <div
+                    class="col-md-6 col-lg-6 col-xl-3">
+
+                    <div class="footer-item">
+
+                        <h4 class="text-white mb-4">
+                            Newsletter
+                        </h4>
+
+
+                        <p
+                            class="text-white-50 mb-3">
+
+                            Subscribe for updates on
+                            dance classes, workshops,
+                            performances and special events.
+
+                        </p>
+
+
+                        <form
+                            method="POST"
+                            action="#">
+
+                            {% csrf_token %}
+
+                            <div
+                                class="position-relative mx-auto rounded-pill">
+
+                                <input
+                                    class="form-control rounded-pill w-100 py-3 ps-4 pe-5 newsletter-input"
+                                    type="email"
+                                    name="newsletter_email"
+                                    placeholder="Your email"
+                                    required>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn rounded-pill position-absolute top-0 end-0 py-2 mt-2 me-2 newsletter-btn">
+
+                                    Sign Up
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         COPYRIGHT
+    ================================================== -->
+
+    <div
+        class="container-fluid copyright py-4">
+
+        <div class="container">
+
+            <div
+                class="row g-4 align-items-center">
+
+
+                <div
+                    class="col-md-6 text-center text-md-start mb-md-0">
+
+                    <span class="text-white-50">
+
+                        <a
+                            href="/"
+                            class="border-bottom">
+
+                            <i
+                                class="fas fa-copyright me-2">
+                            </i>
+
+                            Rhythm Dance Academy
+
+                        </a>
+
+                        , All rights reserved.
+
+                    </span>
+
+                </div>
+
+
+
+                <div
+                    class="col-md-6 text-center text-md-end text-white-50">
+
+    
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     BACK TO TOP
+====================================================== -->
+
+<a
+    href="#home"
+    class="back-top"
+    id="backTop">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</a>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
+
+<script>
+
+
+    /* =====================================================
+       MOBILE MENU
+    ====================================================== */
+
+    function toggleMenu() {
+
+        const nav =
+            document.getElementById("nav");
+
+        nav.classList.toggle("show");
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE MOBILE MENU
+    ====================================================== */
+
+    document
+        .querySelectorAll(".nav a")
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    document
+                        .getElementById("nav")
+                        .classList
+                        .remove("show");
+
+                }
+            );
+
+        });
+
+
+
+    /* =====================================================
+       ACTIVE NAVIGATION
+    ====================================================== */
+
+    document
+        .querySelectorAll(
+            '.nav a[href^="#"]'
+        )
+        .forEach(function(link) {
+
+            link.addEventListener(
+                "click",
+                function() {
+
+                    document
+                        .querySelectorAll(".nav a")
+                        .forEach(function(item) {
+
+                            item.classList
+                                .remove("active");
+
+                        });
+
+
+                    this.classList.add("active");
+
+                }
+            );
+
+        });
+
+
+
+    /* =====================================================
+       BACK TO TOP
+    ====================================================== */
+
+    const backTop =
+        document.getElementById("backTop");
+
+
+    window.addEventListener(
+        "scroll",
+        function() {
+
+            if (window.scrollY > 400) {
+
+                backTop.classList.add("show");
+
+            } else {
+
+                backTop.classList.remove("show");
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       ACTIVE NAV WHILE SCROLLING
+    ====================================================== */
+
+    const sections =
+        document.querySelectorAll(
+            "section[id]"
+        );
+
+
+    const navLinks =
+        document.querySelectorAll(
+            '.nav a[href^="#"]'
+        );
+
+
+    window.addEventListener(
+        "scroll",
+        function() {
+
+            let current = "";
+
+
+            sections.forEach(function(section) {
+
+                const sectionTop =
+                    section.offsetTop - 130;
+
+
+                const sectionHeight =
+                    section.clientHeight;
+
+
+                if (
+                    window.scrollY >= sectionTop &&
+                    window.scrollY <
+                    sectionTop + sectionHeight
+                ) {
+
+                    current =
+                        section.getAttribute("id");
+
+                }
+
+            });
+
+
+            navLinks.forEach(function(link) {
+
+                link.classList.remove("active");
+
+
+                if (
+                    link.getAttribute("href") ===
+                    "#" + current
+                ) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
+        }
+    );
+
+</script>
+
+
+
+<!-- =====================================================
+     BOOTSTRAP JS
+====================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+
+</html>
